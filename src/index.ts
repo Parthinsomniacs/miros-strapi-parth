@@ -13,6 +13,10 @@ export default {
    * your application gets started.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    if (process.env.SKIP_SEED === "true") {
+      strapi.log.info("[seed] Skipping automatic seed (SKIP_SEED=true)");
+      return;
+    }
     try {
       await seedMirosContent(strapi);
     } catch (error) {
