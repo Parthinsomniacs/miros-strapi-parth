@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_contact_form_fields",
+  "info": {
+    "displayName": "Contact Form Field",
+    "description": "Configurable contact form input field"
+  },
+  "options": {},
+  "attributes": {
+    "fieldId": {
+      "type": "enumeration",
+      "enum": ["name", "email", "subject", "phone", "message"],
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["text", "email", "tel", "textarea"],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string",
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
+

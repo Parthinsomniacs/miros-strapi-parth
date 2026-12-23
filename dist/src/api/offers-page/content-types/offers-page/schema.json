@@ -1,0 +1,67 @@
+{
+    "kind": "singleType",
+    "collectionName": "offers_pages",
+    "info": {
+        "singularName": "offers-page",
+        "pluralName": "offers-pages",
+        "displayName": "Offers Page",
+        "description": "Offers page hero, headings, filters, and reservations help strip"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        },
+        "hero": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.page-hero"
+        },
+        "featuredEyebrow": {
+            "type": "string"
+        },
+        "featuredHeading": {
+            "type": "string"
+        },
+        "allOffersEyebrow": {
+            "type": "string"
+        },
+        "allOffersHeading": {
+            "type": "string"
+        },
+        "allOffersTabs": {
+            "type": "text"
+        },
+        "hotelFilterLabel": {
+            "type": "string"
+        },
+        "allHotelsOption": {
+            "type": "string"
+        },
+        "loadMoreLabel": {
+            "type": "string"
+        },
+        "helpStripHeading": {
+            "type": "string"
+        },
+        "helpStripDescription": {
+            "type": "text"
+        },
+        "helpStripPhoneLabel": {
+            "type": "string"
+        },
+        "helpStripPhoneHref": {
+            "type": "string"
+        },
+        "helpStripEmailLabel": {
+            "type": "string"
+        },
+        "helpStripEmailHref": {
+            "type": "string"
+        }
+    }
+}

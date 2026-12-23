@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_navigation_footer_links",
+  "info": {
+    "displayName": "Footer Link",
+    "description": "Link inside a footer column"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": ["instagram", "facebook", "linkedin", "twitter", "youtube"]
+    }
+  }
+}
+

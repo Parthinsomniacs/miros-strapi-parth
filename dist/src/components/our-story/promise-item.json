@@ -1,0 +1,34 @@
+{
+    "collectionName": "components_our_story_promise_items",
+    "info": {
+        "displayName": "Promise Item",
+        "description": "Accordion item in Our Story belief section"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "numeral": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "openImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "closedImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

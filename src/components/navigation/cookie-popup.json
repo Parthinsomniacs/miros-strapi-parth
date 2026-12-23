@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_navigation_cookie_popups",
+  "info": {
+    "displayName": "Cookie Popup",
+    "description": "Cookie consent banner copy and actions"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "denyLabel": {
+      "type": "string",
+      "required": true
+    },
+    "acceptLabel": {
+      "type": "string",
+      "required": true
+    },
+    "closeAriaLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

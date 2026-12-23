@@ -1,0 +1,249 @@
+{
+  "kind": "collectionType",
+  "collectionName": "properties",
+  "info": {
+    "singularName": "property",
+    "pluralName": "properties",
+    "displayName": "Property",
+    "description": "MIROS Hospitality properties and resorts"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "propertyName": {
+      "type": "string",
+      "required": true
+    },
+    "locationLabel": {
+      "type": "string",
+      "required": true
+    },
+    "primaryImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "overlayImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "bookingFields": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.booking-field"
+    },
+    "bookingSubmitLabel": {
+      "type": "string",
+      "default": "Search"
+    },
+    "sectionTabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "property.section-tab"
+    },
+    "introEyebrow": {
+      "type": "string"
+    },
+    "introHeading": {
+      "type": "text"
+    },
+    "introDescription": {
+      "type": "text"
+    },
+    "introDesktopImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "introMobileImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "roomsEyebrow": {
+      "type": "string"
+    },
+    "roomsHeading": {
+      "type": "string"
+    },
+    "rooms": {
+      "type": "component",
+      "repeatable": true,
+      "component": "property.room"
+    },
+    "offersEyebrow": {
+      "type": "string"
+    },
+    "offersHeadingLines": {
+      "type": "text"
+    },
+    "offersDescription": {
+      "type": "text"
+    },
+    "offersCtaLabel": {
+      "type": "string"
+    },
+    "offersCtaHref": {
+      "type": "string"
+    },
+    "offersCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.offer-highlight-card"
+    },
+    "experiencesEyebrow": {
+      "type": "string"
+    },
+    "experiencesHeading": {
+      "type": "string"
+    },
+    "experiencesMobileEyebrow": {
+      "type": "string"
+    },
+    "experiencesMobileHeading": {
+      "type": "string"
+    },
+    "experiencesCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "property.experience-card"
+    },
+    "moreExperiencesHeading": {
+      "type": "string"
+    },
+    "moreExperiences": {
+      "type": "component",
+      "repeatable": true,
+      "component": "property.more-experience-item"
+    },
+    "experiencesNote": {
+      "type": "string"
+    },
+    "galleryEyebrow": {
+      "type": "string"
+    },
+    "galleryHeading": {
+      "type": "string"
+    },
+    "galleryCtaLabel": {
+      "type": "string"
+    },
+    "galleryMainImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "galleryTopLeftImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "galleryTopRightImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "galleryBottomWideImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "locationEyebrow": {
+      "type": "string"
+    },
+    "locationHeading": {
+      "type": "string"
+    },
+    "locationMapImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "locationMarkerLabel": {
+      "type": "string"
+    },
+    "locationCityLabel": {
+      "type": "string"
+    },
+    "locationParkLabel": {
+      "type": "string"
+    },
+    "locationRoadLabel1": {
+      "type": "string"
+    },
+    "locationRoadLabel2": {
+      "type": "string"
+    },
+    "locationScaleLabel": {
+      "type": "string"
+    },
+    "locationRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "property.location-row"
+    },
+    "destinationEyebrow": {
+      "type": "string"
+    },
+    "destinationHeading": {
+      "type": "string"
+    },
+    "destinationDescription": {
+      "type": "text"
+    },
+    "destinationConnectedLabel": {
+      "type": "string"
+    },
+    "destinationConnectedPlaces": {
+      "type": "string"
+    },
+    "destinationImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "faqEyebrow": {
+      "type": "string"
+    },
+    "faqHeading": {
+      "type": "string"
+    },
+    "faqItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq-item"
+    },
+    "ctaBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-banner"
+    }
+  }
+}
+

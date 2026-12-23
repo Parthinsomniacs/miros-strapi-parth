@@ -1,0 +1,26 @@
+{
+    "collectionName": "components_home_testimonial_items",
+    "info": {
+        "displayName": "Testimonial Item",
+        "description": "Guest testimonial quote"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "quote": {
+            "type": "text",
+            "required": true
+        },
+        "author": {
+            "type": "string",
+            "required": true
+        },
+        "location": {
+            "type": "string",
+            "required": true
+        }
+    }
+}

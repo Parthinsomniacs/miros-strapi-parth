@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_miros_circle_tier_items",
+  "info": {
+    "displayName": "Membership Tier",
+    "description": "Miros Circle tier configuration"
+  },
+  "options": {},
+  "attributes": {
+    "tierId": {
+      "type": "enumeration",
+      "enum": ["gold", "black", "member"],
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "featuredBadge": {
+      "type": "string"
+    },
+    "cardVisual": {
+      "type": "component",
+      "repeatable": false,
+      "component": "miros-circle.card-visual"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "miros-circle.tier-benefit-row"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

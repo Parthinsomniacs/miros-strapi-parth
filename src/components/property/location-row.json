@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_property_location_rows",
+  "info": {
+    "displayName": "Location Row",
+    "description": "Airport, rail, or road connectivity row"
+  },
+  "options": {},
+  "attributes": {
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "details": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
+

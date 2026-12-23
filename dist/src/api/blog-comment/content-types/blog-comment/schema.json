@@ -1,0 +1,42 @@
+{
+    "kind": "collectionType",
+    "collectionName": "blog_comments",
+    "info": {
+        "singularName": "blog-comment",
+        "pluralName": "blog-comments",
+        "displayName": "Blog Comment",
+        "description": "Reader comments on Miros Journal posts"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "author": {
+            "type": "string",
+            "required": true
+        },
+        "email": {
+            "type": "email"
+        },
+        "text": {
+            "type": "text",
+            "required": true
+        },
+        "avatar": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "isApproved": {
+            "type": "boolean",
+            "default": true
+        },
+        "blogPost": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::blog-post.blog-post",
+            "inversedBy": "comments"
+        }
+    }
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "miros_circle_enquiries",
+  "info": {
+    "singularName": "miros-circle-enquiry",
+    "pluralName": "miros-circle-enquiries",
+    "displayName": "Miros Circle Enquiry",
+    "description": "Membership callback and stay enquiries submitted from Miros Circle page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "enquiryType": {
+      "type": "enumeration",
+      "enum": ["stay", "membership_callback"],
+      "default": "stay"
+    },
+    "fullName": {
+      "type": "string",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email"
+    },
+    "project": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "checkIn": {
+      "type": "string"
+    },
+    "checkOut": {
+      "type": "string"
+    },
+    "guests": {
+      "type": "string"
+    },
+    "circleCode": {
+      "type": "string"
+    },
+    "tierInterest": {
+      "type": "string"
+    },
+    "enquiryStatus": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "converted"],
+      "default": "new"
+    }
+  }
+}

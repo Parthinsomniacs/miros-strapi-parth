@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_miros_circle_card_visuals",
+  "info": {
+    "displayName": "Card Visual",
+    "description": "Membership card visual tier details"
+  },
+  "options": {},
+  "attributes": {
+    "tierId": {
+      "type": "enumeration",
+      "enum": ["member", "gold", "black"],
+      "required": true
+    },
+    "tierLabel": {
+      "type": "string",
+      "required": true
+    },
+    "memberNoLabel": {
+      "type": "string",
+      "required": true
+    },
+    "cardNumber": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

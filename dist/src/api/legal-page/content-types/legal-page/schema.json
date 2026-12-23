@@ -1,0 +1,39 @@
+{
+    "kind": "collectionType",
+    "collectionName": "legal_pages",
+    "info": {
+        "singularName": "legal-page",
+        "pluralName": "legal-pages",
+        "displayName": "Legal Page",
+        "description": "Privacy, Terms & Conditions, Cancellation, and Cookie policy pages"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "slug": {
+            "type": "enumeration",
+            "enum": ["privacy-policy", "terms-and-conditions", "cancellation-policy", "cookie-policy"],
+            "required": true,
+            "unique": true
+        },
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "paragraphs": {
+            "type": "text",
+            "required": true
+        },
+        "desktopCopyMaxWidth": {
+            "type": "enumeration",
+            "enum": ["narrow", "wide"],
+            "default": "narrow"
+        }
+    }
+}

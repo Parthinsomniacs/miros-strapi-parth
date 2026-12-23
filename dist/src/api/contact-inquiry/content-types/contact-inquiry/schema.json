@@ -1,0 +1,39 @@
+{
+    "kind": "collectionType",
+    "collectionName": "contact_inquiries",
+    "info": {
+        "singularName": "contact-inquiry",
+        "pluralName": "contact-inquiries",
+        "displayName": "Contact Inquiry",
+        "description": "Guest and partner inquiries submitted from Contact Us"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "email": {
+            "type": "email",
+            "required": true
+        },
+        "subject": {
+            "type": "string",
+            "required": true
+        },
+        "phone": {
+            "type": "string"
+        },
+        "message": {
+            "type": "text",
+            "required": true
+        },
+        "inquiryStatus": {
+            "type": "enumeration",
+            "enum": ["new", "in_progress", "resolved"],
+            "default": "new"
+        }
+    }
+}

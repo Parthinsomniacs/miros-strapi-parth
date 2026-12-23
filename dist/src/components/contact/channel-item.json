@@ -1,0 +1,31 @@
+{
+    "collectionName": "components_contact_channel_items",
+    "info": {
+        "displayName": "Contact Channel",
+        "description": "Phone or email contact channel"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "type": {
+            "type": "enumeration",
+            "enum": ["phone", "email"],
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "value": {
+            "type": "string",
+            "required": true
+        },
+        "href": {
+            "type": "string",
+            "required": true
+        }
+    }
+}

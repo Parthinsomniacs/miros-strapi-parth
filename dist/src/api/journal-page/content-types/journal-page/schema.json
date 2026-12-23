@@ -1,0 +1,72 @@
+{
+    "kind": "singleType",
+    "collectionName": "journal_pages",
+    "info": {
+        "singularName": "journal-page",
+        "pluralName": "journal-pages",
+        "displayName": "Journal Page",
+        "description": "Miros Journal listing and article detail labels and comment form"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        },
+        "hero": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.page-hero"
+        },
+        "latestHeading": {
+            "type": "string"
+        },
+        "allHeading": {
+            "type": "string"
+        },
+        "sortLabel": {
+            "type": "string"
+        },
+        "sortOptions": {
+            "type": "text"
+        },
+        "loadMoreLabel": {
+            "type": "string"
+        },
+        "relatedHeading": {
+            "type": "string"
+        },
+        "commentsHeading": {
+            "type": "string"
+        },
+        "commentFormHeading": {
+            "type": "string"
+        },
+        "commentFormNamePlaceholder": {
+            "type": "string"
+        },
+        "commentFormEmailPlaceholder": {
+            "type": "string"
+        },
+        "commentFormCommentPlaceholder": {
+            "type": "string"
+        },
+        "commentFormSubmitLabel": {
+            "type": "string"
+        },
+        "commentFormResetLabel": {
+            "type": "string"
+        },
+        "commentFormSuccessMessage": {
+            "type": "text"
+        },
+        "ctaBanner": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.cta-banner"
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "collectionName": "components_home_stay_pillars",
+    "info": {
+        "displayName": "Stay Pillar",
+        "description": "Pillar item in More Than a Stay section"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text",
+            "required": true
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

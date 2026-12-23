@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_property_more_experience_items",
+  "info": {
+    "displayName": "More Experience Item",
+    "description": "Additional experience item below the main experience tiles"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
+

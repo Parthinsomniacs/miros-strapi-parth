@@ -1,0 +1,29 @@
+{
+    "collectionName": "components_shared_page_heroes",
+    "info": {
+        "displayName": "Page Hero",
+        "description": "Standard subpage hero with background and overlay imagery"
+    },
+    "options": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "subtitle": {
+            "type": "text"
+        },
+        "backgroundImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "overlayImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

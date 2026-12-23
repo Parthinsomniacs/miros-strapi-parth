@@ -1,0 +1,28 @@
+{
+    "collectionName": "components_home_service_cards",
+    "info": {
+        "displayName": "Service Card",
+        "description": "Thoughtful hospitality service card"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "numeral": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

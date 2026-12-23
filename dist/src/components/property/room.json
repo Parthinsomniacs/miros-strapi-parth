@@ -1,0 +1,63 @@
+{
+    "collectionName": "components_property_rooms",
+    "info": {
+        "displayName": "Property Room",
+        "description": "Room or cottage category on a property page"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "detailsSummary": {
+            "type": "string",
+            "required": true
+        },
+        "specifications": {
+            "type": "string",
+            "required": true
+        },
+        "price": {
+            "type": "string",
+            "required": true
+        },
+        "priceSuffix": {
+            "type": "string",
+            "required": true
+        },
+        "modalRateUnit": {
+            "type": "string",
+            "required": true
+        },
+        "ctaLabel": {
+            "type": "string",
+            "default": "Book Room"
+        },
+        "description": {
+            "type": "text",
+            "required": true
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "galleryImages": {
+            "type": "media",
+            "multiple": true,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "amenities": {
+            "type": "component",
+            "repeatable": true,
+            "component": "property.room-amenity"
+        }
+    }
+}

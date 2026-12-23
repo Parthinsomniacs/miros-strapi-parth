@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "press_articles",
+  "info": {
+    "singularName": "press-article",
+    "pluralName": "press-articles",
+    "displayName": "Press Article",
+    "description": "Press releases, print features, and digital coverage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "slugId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["Press Release", "Print", "Digital"],
+      "required": true
+    },
+    "publication": {
+      "type": "string",
+      "required": true
+    },
+    "date": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "fullStory": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "Read Story"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}
+

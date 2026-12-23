@@ -1,0 +1,58 @@
+{
+  "kind": "singleType",
+  "collectionName": "press_media_pages",
+  "info": {
+    "singularName": "press-media-page",
+    "pluralName": "press-media-pages",
+    "displayName": "Press & Media Page",
+    "description": "Press & Media listing page copy, tabs, and media contact"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.page-hero"
+    },
+    "tabs": {
+      "type": "text"
+    },
+    "searchPlaceholderDesktop": {
+      "type": "string"
+    },
+    "searchPlaceholderMobile": {
+      "type": "string"
+    },
+    "contactCardEyebrow": {
+      "type": "string"
+    },
+    "contactCardHeading": {
+      "type": "string"
+    },
+    "contactCardPhoneLabel": {
+      "type": "string"
+    },
+    "contactCardPhoneHref": {
+      "type": "string"
+    },
+    "contactCardEmail": {
+      "type": "string"
+    },
+    "contactCardEmailHref": {
+      "type": "string"
+    },
+    "ctaBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta-banner"
+    }
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+    "collectionName": "components_our_story_founder_items",
+    "info": {
+        "displayName": "Founder Item",
+        "description": "Founder profile with portrait and quote"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "bio": {
+            "type": "text",
+            "required": true
+        },
+        "quote": {
+            "type": "text",
+            "required": true
+        },
+        "portrait": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "layout": {
+            "type": "enumeration",
+            "enum": ["text-left", "text-right"],
+            "default": "text-left",
+            "required": true
+        }
+    }
+}

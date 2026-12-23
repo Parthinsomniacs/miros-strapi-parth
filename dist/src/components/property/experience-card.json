@@ -1,0 +1,32 @@
+{
+    "collectionName": "components_property_experience_cards",
+    "info": {
+        "displayName": "Property Experience Card",
+        "description": "Curated experience card on a property page"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "eyebrow": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text",
+            "required": true
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

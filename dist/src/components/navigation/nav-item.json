@@ -1,0 +1,29 @@
+{
+    "collectionName": "components_navigation_nav_items",
+    "info": {
+        "displayName": "Nav Item",
+        "description": "Top-level navigation item with optional dropdown"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "label": {
+            "type": "string",
+            "required": true
+        },
+        "href": {
+            "type": "string"
+        },
+        "dropdownTitle": {
+            "type": "string"
+        },
+        "dropdownItems": {
+            "type": "component",
+            "repeatable": true,
+            "component": "navigation.nav-sub-link"
+        }
+    }
+}

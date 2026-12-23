@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_shared_booking_fields",
+  "info": {
+    "displayName": "Booking Field",
+    "description": "Search bar input field configuration"
+  },
+  "options": {},
+  "attributes": {
+    "fieldId": {
+      "type": "enumeration",
+      "enum": ["destination", "property", "checkIn", "checkOut", "guests"],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string",
+      "required": true
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "options": {
+      "type": "text"
+    },
+    "showChevron": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
+

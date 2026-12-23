@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_property_room_amenities",
+  "info": {
+    "displayName": "Room Amenity",
+    "description": "Amenity icon and label for a property room"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "balcony",
+        "wifi",
+        "ac",
+        "living-room",
+        "workspace",
+        "pet-friendly",
+        "tv",
+        "minibar",
+        "coffee",
+        "wardrobe",
+        "bath",
+        "dining"
+      ],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

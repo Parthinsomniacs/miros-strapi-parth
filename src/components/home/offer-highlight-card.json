@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_home_offer_highlight_cards",
+  "info": {
+    "displayName": "Offer Highlight Card",
+    "description": "Offer summary card on homepage or property page"
+  },
+  "options": {},
+  "attributes": {
+    "slugId": {
+      "type": "string",
+      "required": true
+    },
+    "tag": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "View offer"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "inclusionsLine": {
+      "type": "text"
+    },
+    "termsLine": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}
+

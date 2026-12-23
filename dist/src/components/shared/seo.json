@@ -1,0 +1,36 @@
+{
+    "collectionName": "components_shared_seos",
+    "info": {
+        "displayName": "SEO",
+        "description": "SEO metadata for pages and entries"
+    },
+    "options": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "siteName": {
+            "type": "string",
+            "default": "MIROS Hospitality"
+        },
+        "ogImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "keywords": {
+            "type": "text"
+        },
+        "seo_url": {
+            "type": "string"
+        },
+        "page_schema": {
+            "type": "json"
+        }
+    }
+}

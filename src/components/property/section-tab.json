@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_property_section_tabs",
+  "info": {
+    "displayName": "Section Tab",
+    "description": "Sticky navigation anchor tab"
+  },
+  "options": {},
+  "attributes": {
+    "tabId": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

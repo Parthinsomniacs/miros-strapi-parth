@@ -1,0 +1,65 @@
+{
+    "kind": "singleType",
+    "collectionName": "contact_us_pages",
+    "info": {
+        "singularName": "contact-us-page",
+        "pluralName": "contact-us-pages",
+        "displayName": "Contact Us Page",
+        "description": "Contact Us page configuration, form fields, and office channels"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        },
+        "hero": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.page-hero"
+        },
+        "formEyebrow": {
+            "type": "string"
+        },
+        "formHeading": {
+            "type": "string"
+        },
+        "formFields": {
+            "type": "component",
+            "repeatable": true,
+            "component": "contact.form-field"
+        },
+        "formSubmitLabel": {
+            "type": "string"
+        },
+        "formResetLabel": {
+            "type": "string"
+        },
+        "formSuccessTitle": {
+            "type": "string"
+        },
+        "formSuccessMessage": {
+            "type": "text"
+        },
+        "sidebarEyebrow": {
+            "type": "string"
+        },
+        "sidebarHeading": {
+            "type": "string"
+        },
+        "officeTitle": {
+            "type": "string"
+        },
+        "officeAddressLines": {
+            "type": "text"
+        },
+        "sidebarTabs": {
+            "type": "component",
+            "repeatable": true,
+            "component": "contact.tab-panel"
+        }
+    }
+}

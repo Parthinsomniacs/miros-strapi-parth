@@ -1,0 +1,23 @@
+{
+    "collectionName": "components_navigation_footer_columns",
+    "info": {
+        "displayName": "Footer Column",
+        "description": "Footer navigation column"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "links": {
+            "type": "component",
+            "repeatable": true,
+            "component": "navigation.footer-link"
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_contact_tab_panels",
+  "info": {
+    "displayName": "Contact Tab Panel",
+    "description": "Contact sidebar tab panel"
+  },
+  "options": {},
+  "attributes": {
+    "tabId": {
+      "type": "enumeration",
+      "enum": ["reservations", "partner", "press"],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "channels": {
+      "type": "component",
+      "repeatable": true,
+      "component": "contact.channel-item"
+    }
+  }
+}
+

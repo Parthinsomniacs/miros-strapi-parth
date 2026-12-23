@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_cta_links",
+  "info": {
+    "displayName": "CTA Link",
+    "description": "Button or navigation CTA link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+

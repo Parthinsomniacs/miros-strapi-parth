@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_home_experience_cards",
+  "info": {
+    "displayName": "Experience Card",
+    "description": "Curated experience bento card"
+  },
+  "options": {},
+  "attributes": {
+    "cardId": {
+      "type": "enumeration",
+      "enum": ["explore", "indulge", "unwind", "connect"],
+      "required": true
+    },
+    "tag": {
+      "type": "string",
+      "required": true
+    },
+    "titleLines": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}
+

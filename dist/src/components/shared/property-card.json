@@ -1,0 +1,40 @@
+{
+    "collectionName": "components_shared_property_cards",
+    "info": {
+        "displayName": "Property Card",
+        "description": "Destination or island property card"
+    },
+    "options": {},
+    "attributes": {
+        "slugId": {
+            "type": "string",
+            "required": true
+        },
+        "city": {
+            "type": "string",
+            "required": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text",
+            "required": true
+        },
+        "href": {
+            "type": "string",
+            "required": true
+        },
+        "ctaLabel": {
+            "type": "string",
+            "default": "Explore Stay"
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        }
+    }
+}

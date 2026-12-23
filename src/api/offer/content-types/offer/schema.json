@@ -1,0 +1,87 @@
+{
+  "kind": "collectionType",
+  "collectionName": "offers",
+  "info": {
+    "singularName": "offer",
+    "pluralName": "offers",
+    "displayName": "Offer",
+    "description": "Seasonal offers and packages"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "slugId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "isFeatured": {
+      "type": "boolean",
+      "default": false
+    },
+    "categoryTab": {
+      "type": "enumeration",
+      "enum": ["Long stays", "Early bird", "Weekend", "Celebrations", "Family", "Book direct"],
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true
+    },
+    "validityLine": {
+      "type": "string"
+    },
+    "hotelsSummary": {
+      "type": "string"
+    },
+    "bookBy": {
+      "type": "string"
+    },
+    "stayDates": {
+      "type": "string"
+    },
+    "stayTill": {
+      "type": "string"
+    },
+    "minimumStay": {
+      "type": "string"
+    },
+    "blackoutDates": {
+      "type": "string"
+    },
+    "promoCode": {
+      "type": "string"
+    },
+    "inclusions": {
+      "type": "text"
+    },
+    "eligibleHotels": {
+      "type": "component",
+      "repeatable": true,
+      "component": "offers.eligible-hotel"
+    },
+    "terms": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}
+

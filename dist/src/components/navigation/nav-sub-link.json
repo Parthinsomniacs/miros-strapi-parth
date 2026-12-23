@@ -1,0 +1,25 @@
+{
+    "collectionName": "components_navigation_nav_sub_links",
+    "info": {
+        "displayName": "Nav Sub Link",
+        "description": "Dropdown link under a header menu item"
+    },
+    "options": {},
+    "attributes": {
+        "label": {
+            "type": "string",
+            "required": true
+        },
+        "href": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "string"
+        },
+        "column": {
+            "type": "enumeration",
+            "enum": ["a", "b"]
+        }
+    }
+}

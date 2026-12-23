@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_offers_eligible_hotels",
+  "info": {
+    "displayName": "Eligible Hotel",
+    "description": "Participating MIROS property for an offer"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
+
