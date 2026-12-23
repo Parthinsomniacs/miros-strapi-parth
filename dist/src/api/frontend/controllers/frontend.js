@@ -115,6 +115,11 @@ exports.default = {
                 phone,
                 message,
                 inquiryStatus: "new",
+                utm_source: String(body.utm_source || "").trim(),
+                utm_medium: String(body.utm_medium || "").trim(),
+                utm_campaign: String(body.utm_campaign || "").trim(),
+                utm_term: String(body.utm_term || "").trim(),
+                utm_content: String(body.utm_content || "").trim(),
             },
         });
         ctx.status = 201;
@@ -150,6 +155,40 @@ exports.default = {
                 circleCode: String(body.circleCode || "").trim(),
                 tierInterest: String(body.tierInterest || "").trim(),
                 enquiryStatus: "new",
+                utm_source: String(body.utm_source || "").trim(),
+                utm_medium: String(body.utm_medium || "").trim(),
+                utm_campaign: String(body.utm_campaign || "").trim(),
+                utm_term: String(body.utm_term || "").trim(),
+                utm_content: String(body.utm_content || "").trim(),
+            },
+        });
+        ctx.status = 201;
+        ctx.body = { ok: true, id: created.documentId };
+    },
+    async createBookingInquiry(ctx) {
+        const body = ctx.request.body || {};
+        const property = String(body.property || "").trim();
+        const name = String(body.name || "").trim();
+        const mobile = String(body.mobile || "").trim();
+        if (!property || !name || !mobile) {
+            return ctx.badRequest("property, name, and mobile are required.");
+        }
+        const created = await strapi.documents("api::booking-inquiry.booking-inquiry").create({
+            data: {
+                source: String(body.source || "property-booking-search").trim(),
+                property,
+                room: String(body.room || "").trim(),
+                name,
+                mobile,
+                checkIn: String(body.checkIn || "").trim(),
+                checkOut: String(body.checkOut || "").trim(),
+                guests: String(body.guests || "").trim(),
+                inquiryStatus: "new",
+                utm_source: String(body.utm_source || "").trim(),
+                utm_medium: String(body.utm_medium || "").trim(),
+                utm_campaign: String(body.utm_campaign || "").trim(),
+                utm_term: String(body.utm_term || "").trim(),
+                utm_content: String(body.utm_content || "").trim(),
             },
         });
         ctx.status = 201;

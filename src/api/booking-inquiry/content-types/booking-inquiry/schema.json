@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "booking_inquiries",
+  "info": {
+    "singularName": "booking-inquiry",
+    "pluralName": "booking-inquiries",
+    "displayName": "Booking Inquiry",
+    "description": "Property booking and room availability inquiries"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "source": {
+      "type": "string",
+      "default": "property-booking-search"
+    },
+    "property": {
+      "type": "string",
+      "required": true
+    },
+    "room": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true
+    },
+    "checkIn": {
+      "type": "string"
+    },
+    "checkOut": {
+      "type": "string"
+    },
+    "guests": {
+      "type": "string"
+    },
+    "inquiryStatus": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "confirmed", "closed"],
+      "default": "new"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    }
+  }
+}
+

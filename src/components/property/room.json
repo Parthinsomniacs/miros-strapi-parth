@@ -38,6 +38,17 @@
       "type": "string",
       "default": "Book Room"
     },
+    "modalCtaLabel": {
+      "type": "string",
+      "default": "Continue booking"
+    },
+    "showModalCta": {
+      "type": "boolean",
+      "default": true
+    },
+    "modalCtaUrl": {
+      "type": "string"
+    },
     "description": {
       "type": "text",
       "required": true

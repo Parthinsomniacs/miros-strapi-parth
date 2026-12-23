@@ -2,7 +2,7 @@
   "collectionName": "components_shared_property_cards",
   "info": {
     "displayName": "Property Card",
-    "description": "Destination or island property card"
+    "description": "Optional card override — published entries from Collection Types → Property appear automatically on Home Page by city"
   },
   "options": {},
   "attributes": {

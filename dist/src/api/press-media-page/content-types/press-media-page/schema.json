@@ -52,6 +52,22 @@
             "type": "component",
             "repeatable": false,
             "component": "shared.cta-banner"
+        },
+        "contactCardHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "breadcrumbLabel": {
+            "type": "string"
         }
     }
 }

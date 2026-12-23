@@ -52,6 +52,21 @@
             "type": "enumeration",
             "enum": ["new", "contacted", "converted"],
             "default": "new"
+        },
+        "utm_source": {
+            "type": "string"
+        },
+        "utm_medium": {
+            "type": "string"
+        },
+        "utm_campaign": {
+            "type": "string"
+        },
+        "utm_term": {
+            "type": "string"
+        },
+        "utm_content": {
+            "type": "string"
         }
     }
 }

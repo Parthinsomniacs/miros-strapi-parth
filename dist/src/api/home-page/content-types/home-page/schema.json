@@ -28,13 +28,17 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "heroOverlayImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "bookingFields": {
             "type": "component",
@@ -44,6 +48,10 @@
         "bookingSubmitLabel": {
             "type": "string",
             "default": "Search"
+        },
+        "showBookingCta": {
+            "type": "boolean",
+            "default": true
         },
         "destinationsEyebrow": {
             "type": "string"
@@ -72,7 +80,9 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "stayPillars": {
             "type": "component",
@@ -146,6 +156,97 @@
             "type": "component",
             "repeatable": false,
             "component": "shared.cta-banner"
+        },
+        "heroHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h1"
+        },
+        "destinationsHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "stayHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "servicesHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "experiencesHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "reelsHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "offersHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
         }
     }
 }

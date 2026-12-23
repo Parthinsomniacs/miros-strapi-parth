@@ -441,10 +441,14 @@ export interface PropertyRoom extends Struct.ComponentSchema {
     detailsSummary: Schema.Attribute.String & Schema.Attribute.Required;
     galleryImages: Schema.Attribute.Media<'images', true>;
     image: Schema.Attribute.Media<'images'>;
+    modalCtaLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Continue booking'>;
+    modalCtaUrl: Schema.Attribute.String;
     modalRateUnit: Schema.Attribute.String & Schema.Attribute.Required;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     price: Schema.Attribute.String & Schema.Attribute.Required;
     priceSuffix: Schema.Attribute.String & Schema.Attribute.Required;
+    showModalCta: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     slugId: Schema.Attribute.String & Schema.Attribute.Required;
     specifications: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -522,6 +526,10 @@ export interface SharedCtaBanner extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
     headingLines: Schema.Attribute.Text & Schema.Attribute.Required;
+    headingTag: Schema.Attribute.Enumeration<
+      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+    > &
+      Schema.Attribute.DefaultTo<'h2'>;
     secondaryCtaHref: Schema.Attribute.String;
     secondaryCtaLabel: Schema.Attribute.String;
   };
@@ -560,6 +568,10 @@ export interface SharedPageHero extends Struct.ComponentSchema {
   };
   attributes: {
     backgroundImage: Schema.Attribute.Media<'images'>;
+    headingTag: Schema.Attribute.Enumeration<
+      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+    > &
+      Schema.Attribute.DefaultTo<'h1'>;
     overlayImage: Schema.Attribute.Media<'images'>;
     subtitle: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -569,7 +581,7 @@ export interface SharedPageHero extends Struct.ComponentSchema {
 export interface SharedPropertyCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_property_cards';
   info: {
-    description: 'Destination or island property card';
+    description: 'Optional card override \u2014 published entries from Collection Types \u2192 Property appear automatically on Home Page by city';
     displayName: 'Property Card';
   };
   attributes: {
@@ -591,11 +603,11 @@ export interface SharedSeo extends Struct.ComponentSchema {
     displayName: 'SEO';
   };
   attributes: {
+    canonicalUrl: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     keywords: Schema.Attribute.Text;
     ogImage: Schema.Attribute.Media<'images'>;
     page_schema: Schema.Attribute.JSON;
-    seo_url: Schema.Attribute.String;
     siteName: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'MIROS Hospitality'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;

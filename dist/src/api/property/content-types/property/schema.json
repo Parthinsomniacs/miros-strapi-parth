@@ -33,17 +33,33 @@
             "type": "string",
             "required": true
         },
+        "city": {
+            "type": "string"
+        },
+        "publishStatus": {
+            "type": "enumeration",
+            "enum": [
+                "published",
+                "draft"
+            ],
+            "default": "published",
+            "required": true
+        },
         "primaryImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "overlayImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "bookingFields": {
             "type": "component",
@@ -53,6 +69,10 @@
         "bookingSubmitLabel": {
             "type": "string",
             "default": "Search"
+        },
+        "showBookingCta": {
+            "type": "boolean",
+            "default": true
         },
         "sectionTabs": {
             "type": "component",
@@ -72,13 +92,17 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "introMobileImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "roomsEyebrow": {
             "type": "string"
@@ -152,25 +176,33 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "galleryTopLeftImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "galleryTopRightImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "galleryBottomWideImage": {
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "locationEyebrow": {
             "type": "string"
@@ -182,7 +214,15 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "locationLatitude": {
+            "type": "float"
+        },
+        "locationLongitude": {
+            "type": "float"
         },
         "locationMarkerLabel": {
             "type": "string"
@@ -226,7 +266,9 @@
             "type": "media",
             "multiple": false,
             "required": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+                "images"
+            ]
         },
         "faqEyebrow": {
             "type": "string"
@@ -243,6 +285,126 @@
             "type": "component",
             "repeatable": false,
             "component": "shared.cta-banner"
+        },
+        "heroHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h1"
+        },
+        "introHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "roomsHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "offersHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "experiencesHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "galleryHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "locationHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "destinationHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "faqHeadingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h2"
+        },
+        "breadcrumbLabel": {
+            "type": "string"
         }
     }
 }

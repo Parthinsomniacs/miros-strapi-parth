@@ -68,7 +68,7 @@
       "allowedTypes": ["images"]
     },
     "introParagraphs": {
-      "type": "text"
+      "type": "richtext"
     },
     "sectionHeading": {
       "type": "string"
@@ -80,13 +80,16 @@
       "allowedTypes": ["images"]
     },
     "closingParagraphs": {
-      "type": "text"
+      "type": "richtext"
     },
     "comments": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::blog-comment.blog-comment",
       "mappedBy": "blogPost"
+    },
+    "breadcrumbLabel": {
+      "type": "string"
     }
   }
 }

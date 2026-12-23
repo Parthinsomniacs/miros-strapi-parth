@@ -82,6 +82,12 @@ exports.default = {
         },
         {
             method: "POST",
+            path: "/frontend/booking-inquiries",
+            handler: "frontend.createBookingInquiry",
+            config: { auth: false },
+        },
+        {
+            method: "POST",
             path: "/frontend/blog-comments",
             handler: "frontend.createBlogComment",
             config: { auth: false },

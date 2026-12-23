@@ -68,6 +68,8 @@ function formatSeo(seo: any, baseUrl: string, fallbackSiteName = "MIROS Hospital
     siteName: seo?.siteName || fallbackSiteName,
     ogImage,
     keywords: splitCommaList(seo?.keywords),
+    canonicalUrl: seo?.canonicalUrl || "",
+    pageSchema: seo?.page_schema ?? null,
   };
 }
 
@@ -111,6 +113,7 @@ function formatOfferHighlightCard(card: any, baseUrl: string) {
 function formatCtaBanner(banner: any, baseUrl: string) {
   return {
     ...(banner?.eyebrow ? { eyebrow: banner.eyebrow } : {}),
+    headingTag: banner?.headingTag || "h2",
     headingLines: splitLinesKeepTrailingSpace(banner?.headingLines),
     ctaLabel: banner?.ctaLabel || "Book a Stay",
     ctaHref: banner?.ctaHref || "/#booking-search",
@@ -126,6 +129,7 @@ function formatCtaBanner(banner: any, baseUrl: string) {
 
 function formatPageHero(hero: any, baseUrl: string) {
   return {
+    headingTag: hero?.headingTag || "h1",
     title: hero?.title || "",
     backgroundImage: formatMedia(hero?.backgroundImage, baseUrl, {
       alt: hero?.title || "MIROS Hospitality",
@@ -200,6 +204,11 @@ function formatBlogPost(post: any, baseUrl: string, defaultAvatar: any) {
     }),
     closingParagraphs: splitParagraphs(post.closingParagraphs),
     comments: approvedComments,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Journal", href: "/journal" },
+      { label: post.breadcrumbLabel?.trim() || post.title, href: `/journal/${post.slug}` },
+    ],
   };
 }
 
@@ -207,7 +216,12 @@ function formatProperty(prop: any, baseUrl: string) {
   return {
     slug: prop.slug,
     seo: formatSeo(prop.seo, baseUrl),
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: prop.breadcrumbLabel?.trim() || prop.propertyName, href: `/properties/${prop.slug}` },
+    ],
     hero: {
+      headingTag: prop.heroHeadingTag || "h1",
       propertyName: prop.propertyName,
       locationLabel: prop.locationLabel,
       primaryImage: formatMedia(prop.primaryImage, baseUrl, {
@@ -224,6 +238,7 @@ function formatProperty(prop: any, baseUrl: string) {
     bookingBar: {
       fields: formatBookingFields(prop.bookingFields),
       submitLabel: prop.bookingSubmitLabel || "Search",
+      showCta: prop.showBookingCta !== false,
     },
     sectionTabs: (prop.sectionTabs || []).map((t: any) => ({
       id: t.tabId,
@@ -231,6 +246,7 @@ function formatProperty(prop: any, baseUrl: string) {
     })),
     intro: {
       eyebrow: prop.introEyebrow || "",
+      headingTag: prop.introHeadingTag || "h2",
       heading: prop.introHeading || "",
       description: prop.introDescription || "",
       desktopImage: formatMedia(prop.introDesktopImage, baseUrl, {
@@ -246,6 +262,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     roomsSection: {
       eyebrow: prop.roomsEyebrow || "",
+      headingTag: prop.roomsHeadingTag || "h2",
       heading: prop.roomsHeading || "",
       rooms: (prop.rooms || []).map((r: any) => ({
         id: r.slugId,
@@ -255,6 +272,9 @@ function formatProperty(prop: any, baseUrl: string) {
         price: r.price,
         priceSuffix: r.priceSuffix,
         modalRateUnit: r.modalRateUnit,
+        modalCtaLabel: r.modalCtaLabel || "Continue booking",
+        showModalCta: r.showModalCta !== false,
+        modalCtaUrl: r.modalCtaUrl || "",
         ctaLabel: r.ctaLabel || "Book Room",
         description: r.description,
         image: formatMedia(r.image, baseUrl, { alt: r.name, width: 1152, height: 928 }),
@@ -269,6 +289,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     offersSection: {
       eyebrow: prop.offersEyebrow || "",
+      headingTag: prop.offersHeadingTag || "h2",
       headingLines: splitLines(prop.offersHeadingLines),
       description: prop.offersDescription || "",
       ctaLabel: prop.offersCtaLabel || "View all offers",
@@ -277,6 +298,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     experiencesSection: {
       eyebrow: prop.experiencesEyebrow || "",
+      headingTag: prop.experiencesHeadingTag || "h2",
       heading: prop.experiencesHeading || "",
       mobileEyebrow: prop.experiencesMobileEyebrow || "",
       mobileHeading: prop.experiencesMobileHeading || "",
@@ -300,6 +322,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     gallerySection: {
       eyebrow: prop.galleryEyebrow || "",
+      headingTag: prop.galleryHeadingTag || "h2",
       heading: prop.galleryHeading || "",
       ctaLabel: prop.galleryCtaLabel || "View gallery",
       images: {
@@ -314,8 +337,11 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     locationSection: {
       eyebrow: prop.locationEyebrow || "",
+      headingTag: prop.locationHeadingTag || "h2",
       heading: prop.locationHeading || "",
       mapImage: formatMedia(prop.locationMapImage, baseUrl, { width: 1200, height: 896 }),
+      latitude: prop.locationLatitude ?? null,
+      longitude: prop.locationLongitude ?? null,
       markerLabel: prop.locationMarkerLabel || prop.propertyName,
       cityLabel: prop.locationCityLabel || "",
       parkLabel: prop.locationParkLabel || "",
@@ -328,6 +354,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     destinationStory: {
       eyebrow: prop.destinationEyebrow || "",
+      headingTag: prop.destinationHeadingTag || "h2",
       heading: prop.destinationHeading || "",
       description: prop.destinationDescription || "",
       connectedLabel: prop.destinationConnectedLabel || "",
@@ -336,6 +363,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     faqSection: {
       eyebrow: prop.faqEyebrow || "",
+      headingTag: prop.faqHeadingTag || "h2",
       heading: prop.faqHeading || "",
       items: (prop.faqItems || []).map((f: any) => ({
         id: f.slugId || String(f.id),
@@ -345,6 +373,7 @@ function formatProperty(prop: any, baseUrl: string) {
     },
     ctaBanner: {
       eyebrow: prop.ctaBanner?.eyebrow || "",
+      headingTag: prop.ctaBanner?.headingTag || "h2",
       heading: splitLines(prop.ctaBanner?.headingLines).join(" "),
       description: prop.ctaBanner?.description || "",
       ctaLabel: prop.ctaBanner?.ctaLabel || "Book a Stay",
@@ -413,6 +442,7 @@ export default () => ({
         cta: {
           label: doc.headerCta?.label || "Book a Stay",
           href: doc.headerCta?.href || "/#booking-search",
+          show: doc.showHeaderCta !== false,
         },
       },
       footer: {
@@ -466,9 +496,55 @@ export default () => ({
     });
     if (!doc) return null;
 
+    const allProperties: any[] = await strapi.documents("api::property.property").findMany({
+      filters: { publishStatus: { $ne: "draft" } } as any,
+      sort: { sortOrder: "asc" },
+      fields: ["slug", "propertyName", "city", "locationLabel", "introDescription"],
+      populate: { primaryImage: true },
+    });
+
+    const propertiesByDestination: Record<string, string[]> = {};
+    const propertySlugMap: Record<string, string> = {};
+    for (const prop of allProperties) {
+      const city = typeof prop.city === "string" ? prop.city.trim() : "";
+      const name = typeof prop.propertyName === "string" ? prop.propertyName.trim() : "";
+      const slug = typeof prop.slug === "string" ? prop.slug.trim() : "";
+      if (name && slug && !propertySlugMap[name]) {
+        propertySlugMap[name] = slug;
+      }
+      if (!city || !name) continue;
+      if (!propertiesByDestination[city]) {
+        propertiesByDestination[city] = [];
+      }
+      if (!propertiesByDestination[city].includes(name)) {
+        propertiesByDestination[city].push(name);
+      }
+    }
+
+    const bookingFields = formatBookingFields(doc.bookingFields).map((field) => {
+      if (field.id === "destination") {
+        const merged = [...(field.options || [])];
+        for (const city of Object.keys(propertiesByDestination)) {
+          if (!merged.includes(city)) merged.push(city);
+        }
+        return { ...field, options: merged };
+      }
+      if (field.id === "property") {
+        const merged = [...(field.options || [])];
+        for (const list of Object.values(propertiesByDestination)) {
+          for (const name of list) {
+            if (!merged.includes(name)) merged.push(name);
+          }
+        }
+        return { ...field, options: merged };
+      }
+      return field;
+    });
+
     return {
       seo: formatSeo(doc.seo, baseUrl),
       hero: {
+        headingTag: doc.heroHeadingTag || "h1",
         titleLines: splitLines(doc.heroTitleLines),
         isPlaceholderTitle: Boolean(doc.heroIsPlaceholderTitle),
         backgroundImage: formatMedia(doc.heroBackgroundImage, baseUrl, {
@@ -480,20 +556,58 @@ export default () => ({
           height: 2731,
         }),
         bookingSearch: {
-          fields: formatBookingFields(doc.bookingFields),
+          fields: bookingFields,
+          propertiesByDestination,
+          propertySlugMap,
           submitLabel: doc.bookingSubmitLabel || "Search",
+          showCta: doc.showBookingCta !== false,
         },
       },
       destinations: {
         eyebrow: doc.destinationsEyebrow || "",
+        headingTag: doc.destinationsHeadingTag || "h2",
         heading: doc.destinationsHeading || "",
-        tabs: splitCommaList(doc.destinationsTabs),
-        properties: (doc.destinationsProperties || []).map((p: any) =>
-          formatPropertyCard(p, baseUrl)
-        ),
+        tabs: (() => {
+          const baseTabs = splitCommaList(doc.destinationsTabs);
+          const lower = new Set(baseTabs.map((t) => t.toLowerCase()));
+          for (const prop of allProperties) {
+            const c = typeof prop.city === "string" ? prop.city.trim() : "";
+            if (c && !lower.has(c.toLowerCase())) {
+              baseTabs.push(c);
+              lower.add(c.toLowerCase());
+            }
+          }
+          return baseTabs;
+        })(),
+        properties: (() => {
+          const manualCards = (doc.destinationsProperties || []).map((p: any) =>
+            formatPropertyCard(p, baseUrl)
+          );
+          const existingHrefs = new Set(manualCards.map((c: any) => c.href));
+          for (const prop of allProperties) {
+            const href = `/properties/${prop.slug}`;
+            if (!existingHrefs.has(href)) {
+              manualCards.push({
+                id: prop.slug,
+                city: prop.city || prop.locationLabel || "",
+                title: prop.propertyName || "",
+                description: prop.introDescription || "",
+                image: formatMedia(prop.primaryImage, baseUrl, {
+                  alt: prop.propertyName || "",
+                  width: 900,
+                  height: 675,
+                }),
+                href,
+              });
+              existingHrefs.add(href);
+            }
+          }
+          return manualCards;
+        })(),
       },
       stayPillars: {
         eyebrow: doc.stayEyebrow || "",
+        headingTag: doc.stayHeadingTag || "h2",
         headingLines: splitLines(doc.stayHeadingLines),
         lead: doc.stayLead || "",
         circleVector: formatMedia(doc.stayCircleVector, baseUrl, {
@@ -510,6 +624,7 @@ export default () => ({
       },
       services: {
         eyebrow: doc.servicesEyebrow || "",
+        headingTag: doc.servicesHeadingTag || "h2",
         heading: doc.servicesHeading || "",
         cards: (doc.servicesCards || []).map((c: any) => ({
           id: c.slugId,
@@ -520,6 +635,7 @@ export default () => ({
       },
       experiences: {
         eyebrow: doc.experiencesEyebrow || "",
+        headingTag: doc.experiencesHeadingTag || "h2",
         heading: doc.experiencesHeading || "",
         ctaLabel: doc.experiencesCtaLabel || "",
         ctaHref: doc.experiencesCtaHref || "#reels",
@@ -534,6 +650,7 @@ export default () => ({
       },
       reels: {
         eyebrow: doc.reelsEyebrow || "",
+        headingTag: doc.reelsHeadingTag || "h2",
         heading: doc.reelsHeading || "",
         cards: (doc.reelsCards || []).map((r: any) => ({
           id: r.slugId,
@@ -545,6 +662,7 @@ export default () => ({
       },
       offers: {
         eyebrow: doc.offersEyebrow || "",
+        headingTag: doc.offersHeadingTag || "h2",
         headingLines: splitLines(doc.offersHeadingLines),
         description: doc.offersDescription || "",
         cards: (doc.offersCards || []).map((c: any) => formatOfferHighlightCard(c, baseUrl)),
@@ -593,11 +711,16 @@ export default () => ({
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: doc.breadcrumbLabel?.trim() || "Our Story", href: "/our-story" },
+      ],
       hero: formatPageHero(doc.hero, baseUrl),
       ...(doc.beginningEyebrow || doc.beginningDescription
         ? {
             beginning: {
               eyebrow: doc.beginningEyebrow || "",
+              headingTag: doc.beginningHeadingTag || "h2",
               headingLines: splitLines(doc.beginningHeadingLines),
               description: doc.beginningDescription || "",
             },
@@ -605,6 +728,7 @@ export default () => ({
         : {}),
       originStory: {
         eyebrow: doc.originEyebrow || "",
+        headingTag: doc.originHeadingTag || "h2",
         headline: doc.originHeadline || "",
         statement: doc.originStatement || "",
         body: doc.originBody || "",
@@ -612,6 +736,7 @@ export default () => ({
       },
       promise: {
         eyebrow: doc.promiseEyebrow || "",
+        headingTag: doc.promiseHeadingTag || "h2",
         headingLines: splitLines(doc.promiseHeadingLines),
         mobileHeading: doc.promiseMobileHeading || "",
         ...(doc.promiseSubtitle ? { subtitle: doc.promiseSubtitle } : {}),
@@ -626,6 +751,7 @@ export default () => ({
       },
       founders: {
         eyebrow: doc.foundersEyebrow || "",
+        headingTag: doc.foundersHeadingTag || "h2",
         heading: doc.foundersHeading || "",
         founders: (doc.founders || []).map((f: any) => ({
           id: f.slugId,
@@ -638,11 +764,13 @@ export default () => ({
       },
       islands: {
         eyebrow: doc.islandsEyebrow || "",
+        headingTag: doc.islandsHeadingTag || "h2",
         heading: doc.islandsHeading || "",
         cards: (doc.islandsCards || []).map((c: any) => formatPropertyCard(c, baseUrl)),
       },
       propertyIntro: {
         eyebrow: doc.propertyIntroEyebrow || "",
+        headingTag: doc.propertyIntroHeadingTag || "h2",
         headingLines: splitLines(doc.propertyIntroHeadingLines),
         mobileHeading: doc.propertyIntroMobileHeading || "",
         description: doc.propertyIntroDescription || "",
@@ -672,9 +800,14 @@ export default () => ({
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: doc.breadcrumbLabel?.trim() || "Contact Us", href: "/contact-us" },
+      ],
       hero: formatPageHero(doc.hero, baseUrl),
       form: {
         eyebrow: doc.formEyebrow || "",
+        headingTag: doc.formHeadingTag || "h2",
         heading: doc.formHeading || "",
         fields: (doc.formFields || []).map((f: any) => ({
           id: f.fieldId,
@@ -690,6 +823,7 @@ export default () => ({
       },
       sidebar: {
         eyebrow: doc.sidebarEyebrow || "",
+        headingTag: doc.sidebarHeadingTag || "h2",
         heading: doc.sidebarHeading || "",
         office: {
           title: doc.officeTitle || "",
@@ -729,6 +863,10 @@ export default () => ({
 
     return {
       seo: formatSeo(page.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: page.breadcrumbLabel?.trim() || "Press & Media", href: "/press-media" },
+      ],
       hero: formatPageHero(page.hero, baseUrl),
       tabs: splitCommaList(page.tabs),
       searchPlaceholderDesktop: page.searchPlaceholderDesktop || "Search",
@@ -746,6 +884,7 @@ export default () => ({
       })),
       contactCard: {
         eyebrow: page.contactCardEyebrow || "",
+        headingTag: page.contactCardHeadingTag || "h2",
         heading: page.contactCardHeading || "",
         phoneLabel: page.contactCardPhoneLabel || "",
         phoneHref: page.contactCardPhoneHref || "",
@@ -768,6 +907,11 @@ export default () => ({
     return {
       slug: doc.slug,
       seo: formatSeo(doc.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: doc.breadcrumbLabel?.trim() || doc.title, href: `/${doc.slug}` },
+      ],
+      headingTag: doc.headingTag || "h1",
       title: doc.title,
       paragraphs: splitParagraphs(doc.paragraphs),
       desktopCopyMaxWidth: doc.desktopCopyMaxWidth || "narrow",
@@ -806,17 +950,25 @@ export default () => ({
 
     return {
       seo: formatSeo(page.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: page.breadcrumbLabel?.trim() || "Journal", href: "/journal" },
+      ],
       hero: formatPageHero(page.hero, baseUrl),
       latestHeading: page.latestHeading || "Latest release",
+      latestHeadingTag: page.latestHeadingTag || "h2",
       allHeading: page.allHeading || "All blogs",
+      allHeadingTag: page.allHeadingTag || "h2",
       sortLabel: page.sortLabel || "Sort",
       sortOptions: splitCommaList(page.sortOptions),
       loadMoreLabel: page.loadMoreLabel || "Load More",
       featuredPost: featured,
       posts: listing,
       relatedHeading: page.relatedHeading || "Read more",
+      relatedHeadingTag: page.relatedHeadingTag || "h2",
       relatedPosts: related,
       commentsHeading: page.commentsHeading || "Top comments",
+      commentsHeadingTag: page.commentsHeadingTag || "h2",
       commentForm: {
         heading: page.commentFormHeading || "Leave a comment",
         namePlaceholder: page.commentFormNamePlaceholder || "Enter Name",
@@ -832,6 +984,7 @@ export default () => ({
 
   async getAllProperties(baseUrl: string) {
     const props: any[] = await strapi.documents("api::property.property").findMany({
+      filters: { publishStatus: { $ne: "draft" } } as any,
       sort: { sortOrder: "asc" },
       populate: {
         seo: { populate: { ogImage: true } },
@@ -868,7 +1021,7 @@ export default () => ({
 
   async getPropertyBySlug(slug: string, baseUrl: string) {
     const prop: any = await strapi.documents("api::property.property").findFirst({
-      filters: { slug },
+      filters: { slug, publishStatus: { $ne: "draft" } },
       populate: {
         seo: { populate: { ogImage: true } },
         primaryImage: true,
@@ -926,6 +1079,10 @@ export default () => ({
 
     return {
       seo: formatSeo(page.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: page.breadcrumbLabel?.trim() || "Offers", href: "/offers" },
+      ],
       hero: {
         title: page.hero?.title || "Offers",
         subtitle: page.hero?.subtitle || "",
@@ -937,11 +1094,13 @@ export default () => ({
       },
       featured: {
         eyebrow: page.featuredEyebrow || "Featured",
+        headingTag: page.featuredHeadingTag || "h2",
         heading: page.featuredHeading || "",
         items: featuredItems,
       },
       allOffers: {
         eyebrow: page.allOffersEyebrow || "All offers",
+        headingTag: page.allOffersHeadingTag || "h2",
         heading: page.allOffersHeading || "",
         tabs: splitCommaList(page.allOffersTabs),
         hotelFilterLabel: page.hotelFilterLabel || "Hotel",
@@ -950,6 +1109,7 @@ export default () => ({
         items: formattedOffers,
       },
       helpStrip: {
+        headingTag: page.helpStripHeadingTag || "h3",
         heading: page.helpStripHeading || "",
         description: page.helpStripDescription || "",
         phoneLabel: page.helpStripPhoneLabel || "",
@@ -988,7 +1148,12 @@ export default () => ({
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: doc.breadcrumbLabel?.trim() || "Miros Circle", href: "/miros-circle" },
+      ],
       hero: {
+        headingTag: doc.heroHeadingTag || "h1",
         title: doc.heroTitle || "MIROS Circle",
         subtitle: doc.heroSubtitle || "",
         desktopImage: formatMedia(doc.heroDesktopImage, baseUrl, { width: 1536, height: 864 }),
@@ -1009,6 +1174,7 @@ export default () => ({
       },
       introduction: {
         eyebrow: doc.introEyebrow || "",
+        headingTag: doc.introHeadingTag || "h2",
         heading: doc.introHeading || "",
         description: doc.introDescription || "",
         highlights: (doc.introHighlights || []).map((h: any) => ({
@@ -1025,6 +1191,7 @@ export default () => ({
       },
       benefits: {
         eyebrow: doc.benefitsEyebrow || "",
+        headingTag: doc.benefitsHeadingTag || "h2",
         heading: doc.benefitsHeading || "",
         description: doc.benefitsDescription || "",
         tiers: (doc.benefitsTiers || []).map((tier: any) => ({
@@ -1050,6 +1217,7 @@ export default () => ({
         ? {
             join: {
               eyebrow: doc.joinEyebrow || "",
+              headingTag: doc.joinHeadingTag || "h2",
               heading: doc.joinHeading || "",
               description: doc.joinDescription || "",
               ways: (doc.joinWays || []).map((w: any) => ({
@@ -1075,6 +1243,7 @@ export default () => ({
         : {}),
       howToBook: {
         eyebrow: doc.howToBookEyebrow || "",
+        headingTag: doc.howToBookHeadingTag || "h2",
         heading: doc.howToBookHeading || "",
         steps: (doc.howToBookSteps || []).map((s: any) => ({
           number: s.number,
@@ -1103,6 +1272,7 @@ export default () => ({
       },
       destinations: {
         eyebrow: doc.destinationsEyebrow || "",
+        headingTag: doc.destinationsHeadingTag || "h2",
         heading: doc.destinationsHeading || "",
         description: doc.destinationsDescription || "",
         ...(doc.destinationsOpeningSoon ? { openingSoon: doc.destinationsOpeningSoon } : {}),
@@ -1117,6 +1287,7 @@ export default () => ({
       },
       faq: {
         eyebrow: doc.faqEyebrow || "",
+        headingTag: doc.faqHeadingTag || "h2",
         heading: doc.faqHeading || "",
         items: (doc.faqItems || []).map((f: any) => ({
           id: f.slugId || String(f.id),
@@ -1126,6 +1297,7 @@ export default () => ({
       },
       finalInvitation: {
         eyebrow: doc.finalEyebrow || "",
+        headingTag: doc.finalHeadingTag || "h2",
         heading: doc.finalHeading || "",
         ctaLabel: doc.finalCtaLabel || "Enquire",
         backgroundImage: formatMedia(doc.finalBackgroundImage, baseUrl, {

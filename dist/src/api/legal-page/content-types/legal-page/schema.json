@@ -13,7 +13,12 @@
     "attributes": {
         "slug": {
             "type": "enumeration",
-            "enum": ["privacy-policy", "terms-and-conditions", "cancellation-policy", "cookie-policy"],
+            "enum": [
+                "privacy-policy",
+                "terms-and-conditions",
+                "cancellation-policy",
+                "cookie-policy"
+            ],
             "required": true,
             "unique": true
         },
@@ -27,13 +32,32 @@
             "required": true
         },
         "paragraphs": {
-            "type": "text",
+            "type": "richtext",
             "required": true
         },
         "desktopCopyMaxWidth": {
             "type": "enumeration",
-            "enum": ["narrow", "wide"],
+            "enum": [
+                "narrow",
+                "wide"
+            ],
             "default": "narrow"
+        },
+        "headingTag": {
+            "type": "enumeration",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "p"
+            ],
+            "default": "h1"
+        },
+        "breadcrumbLabel": {
+            "type": "string"
         }
     }
 }

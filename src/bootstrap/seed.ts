@@ -167,7 +167,7 @@ export async function seedMirosContent(strapi: Core.Strapi) {
           dropdownTitle: "MORE",
           dropdownItems: [
             {
-              label: "Miros Circle",
+              label: "Miros Club",
               href: "/miros-circle",
               description: "More stays. More privileges. Year after year.",
             },
@@ -193,7 +193,7 @@ export async function seedMirosContent(strapi: Core.Strapi) {
           links: [
             { label: "Offers", href: "/offers" },
             { label: "Our Story", href: "/our-story" },
-            { label: "Miros Circle", href: "/miros-circle" },
+            { label: "Miros Club", href: "/miros-circle" },
             { label: "Partner with Us", href: "/contact-us" },
           ],
         },
@@ -2322,10 +2322,15 @@ export async function seedMirosContent(strapi: Core.Strapi) {
       filters: { slug: prop.slug },
     });
     if (!existing) {
-      await strapi.documents("api::property.property").create({ data: prop });
+      await strapi.documents("api::property.property").create({
+        data: { publishStatus: "published" as const, ...prop },
+      });
       strapi.log.info(`[seed] Created property ${prop.slug}`);
     } else if (force) {
-      await strapi.documents("api::property.property").update({ documentId: existing.documentId, data: prop });
+      await strapi.documents("api::property.property").update({
+        documentId: existing.documentId,
+        data: { publishStatus: "published" as const, ...prop },
+      });
       strapi.log.info(`[seed] Updated property ${prop.slug}`);
     }
   }
