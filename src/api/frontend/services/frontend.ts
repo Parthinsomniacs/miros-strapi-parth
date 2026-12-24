@@ -479,7 +479,6 @@ export default () => ({
     const doc: any = await strapi.documents("api::home-page.home-page").findFirst({
       populate: {
         seo: { populate: { ogImage: true } },
-        heroBackgroundImage: true,
         heroOverlayImage: true,
         bookingFields: true,
         destinationsProperties: { populate: { image: true } },
@@ -547,10 +546,6 @@ export default () => ({
         headingTag: doc.heroHeadingTag || "h1",
         titleLines: splitLines(doc.heroTitleLines),
         isPlaceholderTitle: Boolean(doc.heroIsPlaceholderTitle),
-        backgroundImage: formatMedia(doc.heroBackgroundImage, baseUrl, {
-          width: 1376,
-          height: 768,
-        }),
         overlayImage: formatMedia(doc.heroOverlayImage, baseUrl, {
           width: 4096,
           height: 2731,

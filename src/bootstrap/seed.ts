@@ -285,7 +285,6 @@ export async function seedMirosContent(strapi: Core.Strapi) {
       },
       heroTitleLines: "Reignite Your Spirit\nof Discovery",
       heroIsPlaceholderTitle: false,
-      heroBackgroundImage: heroBgId,
       heroOverlayImage: heroOverlayId,
       bookingFields: [
         {

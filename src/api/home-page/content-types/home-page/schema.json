@@ -24,14 +24,6 @@
       "type": "boolean",
       "default": false
     },
-    "heroBackgroundImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
     "heroOverlayImage": {
       "type": "media",
       "multiple": false,
