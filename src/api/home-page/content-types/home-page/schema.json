@@ -18,11 +18,7 @@
     },
     "heroTitleLines": {
       "type": "text",
-      "required": true
-    },
-    "heroIsPlaceholderTitle": {
-      "type": "boolean",
-      "default": false
+      "required": false
     },
     "heroOverlayImage": {
       "type": "media",

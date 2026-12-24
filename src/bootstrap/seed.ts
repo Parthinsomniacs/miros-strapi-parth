@@ -284,7 +284,6 @@ export async function seedMirosContent(strapi: Core.Strapi) {
           "MIROS Hotels & Resorts, MIROS Goa, MIROS Anjarle, MIROS Neral, boutique resorts India",
       },
       heroTitleLines: "Reignite Your Spirit\nof Discovery",
-      heroIsPlaceholderTitle: false,
       heroOverlayImage: heroOverlayId,
       bookingFields: [
         {

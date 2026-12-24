@@ -708,10 +708,8 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
       ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
       Schema.Attribute.DefaultTo<'h1'>;
-    heroIsPlaceholderTitle: Schema.Attribute.Boolean &
-      Schema.Attribute.DefaultTo<false>;
     heroOverlayImage: Schema.Attribute.Media<'images'>;
-    heroTitleLines: Schema.Attribute.Text & Schema.Attribute.Required;
+    heroTitleLines: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

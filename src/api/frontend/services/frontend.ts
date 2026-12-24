@@ -545,7 +545,6 @@ export default () => ({
       hero: {
         headingTag: doc.heroHeadingTag || "h1",
         titleLines: splitLines(doc.heroTitleLines),
-        isPlaceholderTitle: Boolean(doc.heroIsPlaceholderTitle),
         overlayImage: formatMedia(doc.heroOverlayImage, baseUrl, {
           width: 4096,
           height: 2731,
