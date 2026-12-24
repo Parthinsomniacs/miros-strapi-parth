@@ -1,127 +1,131 @@
 {
-  "kind": "singleType",
-  "collectionName": "journal_pages",
-  "info": {
-    "singularName": "journal-page",
-    "pluralName": "journal-pages",
-    "displayName": "Journal Page",
-    "description": "Miros Journal listing and article detail labels and comment form"
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "attributes": {
-    "seo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
-    "hero": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.page-hero"
-    },
-    "latestHeading": {
-      "type": "string"
-    },
-    "allHeading": {
-      "type": "string"
-    },
-    "sortLabel": {
-      "type": "string"
-    },
-    "sortOptions": {
-      "type": "text"
-    },
-    "loadMoreLabel": {
-      "type": "string"
-    },
-    "relatedHeading": {
-      "type": "string"
-    },
-    "commentsHeading": {
-      "type": "string"
-    },
-    "commentFormHeading": {
-      "type": "string"
-    },
-    "commentFormNamePlaceholder": {
-      "type": "string"
-    },
-    "commentFormEmailPlaceholder": {
-      "type": "string"
-    },
-    "commentFormCommentPlaceholder": {
-      "type": "string"
-    },
-    "commentFormSubmitLabel": {
-      "type": "string"
-    },
-    "commentFormResetLabel": {
-      "type": "string"
-    },
-    "commentFormSuccessMessage": {
-      "type": "text"
-    },
-    "ctaBanner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta-banner"
-    },
-    "latestHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "allHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "relatedHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "commentsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "breadcrumbLabel": {
-      "type": "string"
-    }
-  }
+    "kind":  "singleType",
+    "collectionName":  "journal_pages",
+    "info":  {
+                 "singularName":  "journal-page",
+                 "pluralName":  "journal-pages",
+                 "displayName":  "Journal Page",
+                 "description":  "Miros Journal listing and article detail labels and comment form"
+             },
+    "options":  {
+                    "draftAndPublish":  false
+                },
+    "attributes":  {
+                       "seo":  {
+                                   "type":  "component",
+                                   "repeatable":  false,
+                                   "component":  "shared.seo"
+                               },
+                       "hero":  {
+                                    "type":  "component",
+                                    "repeatable":  false,
+                                    "component":  "shared.page-hero"
+                                },
+                       "latestHeading":  {
+                                             "type":  "string"
+                                         },
+                       "allHeading":  {
+                                          "type":  "string"
+                                      },
+                       "sortLabel":  {
+                                         "type":  "string"
+                                     },
+                       "sortOptions":  {
+                                           "type":  "text"
+                                       },
+                       "loadMoreLabel":  {
+                                             "type":  "string"
+                                         },
+                       "relatedHeading":  {
+                                              "type":  "string"
+                                          },
+                       "commentsHeading":  {
+                                               "type":  "string"
+                                           },
+                       "commentFormHeading":  {
+                                                  "type":  "string"
+                                              },
+                       "commentFormNamePlaceholder":  {
+                                                          "type":  "string"
+                                                      },
+                       "commentFormEmailPlaceholder":  {
+                                                           "type":  "string"
+                                                       },
+                       "commentFormCommentPlaceholder":  {
+                                                             "type":  "string"
+                                                         },
+                       "commentFormSubmitLabel":  {
+                                                      "type":  "string"
+                                                  },
+                       "commentFormResetLabel":  {
+                                                     "type":  "string"
+                                                 },
+                       "commentFormSuccessMessage":  {
+                                                         "type":  "text"
+                                                     },
+                       "ctaBanner":  {
+                                         "type":  "component",
+                                         "repeatable":  false,
+                                         "component":  "shared.cta-banner"
+                                     },
+                       "latestHeadingTag":  {
+                                                "type":  "enumeration",
+                                                "enum":  [
+                                                             "default",
+                                                             "h1",
+                                                             "h2",
+                                                             "h3",
+                                                             "h4",
+                                                             "h5",
+                                                             "h6",
+                                                             "p"
+                                                         ],
+                                                "default":  "default"
+                                            },
+                       "allHeadingTag":  {
+                                             "type":  "enumeration",
+                                             "enum":  [
+                                                          "default",
+                                                          "h1",
+                                                          "h2",
+                                                          "h3",
+                                                          "h4",
+                                                          "h5",
+                                                          "h6",
+                                                          "p"
+                                                      ],
+                                             "default":  "default"
+                                         },
+                       "relatedHeadingTag":  {
+                                                 "type":  "enumeration",
+                                                 "enum":  [
+                                                              "default",
+                                                              "h1",
+                                                              "h2",
+                                                              "h3",
+                                                              "h4",
+                                                              "h5",
+                                                              "h6",
+                                                              "p"
+                                                          ],
+                                                 "default":  "default"
+                                             },
+                       "commentsHeadingTag":  {
+                                                  "type":  "enumeration",
+                                                  "enum":  [
+                                                               "default",
+                                                               "h1",
+                                                               "h2",
+                                                               "h3",
+                                                               "h4",
+                                                               "h5",
+                                                               "h6",
+                                                               "p"
+                                                           ],
+                                                  "default":  "default"
+                                              },
+                       "breadcrumbLabel":  {
+                                               "type":  "string"
+                                           }
+                   }
 }

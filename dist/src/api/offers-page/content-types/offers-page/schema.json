@@ -66,6 +66,7 @@
         "featuredHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -74,11 +75,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "allOffersHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -87,11 +89,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "helpStripHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -100,7 +103,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h3"
+            "default": "default"
         },
         "breadcrumbLabel": {
             "type": "string"

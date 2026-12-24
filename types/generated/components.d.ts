@@ -527,9 +527,9 @@ export interface SharedCtaBanner extends Struct.ComponentSchema {
     eyebrow: Schema.Attribute.String;
     headingLines: Schema.Attribute.Text & Schema.Attribute.Required;
     headingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     secondaryCtaHref: Schema.Attribute.String;
     secondaryCtaLabel: Schema.Attribute.String;
   };
@@ -569,9 +569,9 @@ export interface SharedPageHero extends Struct.ComponentSchema {
   attributes: {
     backgroundImage: Schema.Attribute.Media<'images'>;
     headingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h1'>;
+      Schema.Attribute.DefaultTo<'default'>;
     overlayImage: Schema.Attribute.Media<'images'>;
     subtitle: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;

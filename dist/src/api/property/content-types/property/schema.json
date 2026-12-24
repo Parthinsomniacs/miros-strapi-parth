@@ -289,6 +289,7 @@
         "heroHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -297,11 +298,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h1"
+            "default": "default"
         },
         "introHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -310,11 +312,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "roomsHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -323,11 +326,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "offersHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -336,11 +340,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "experiencesHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -349,11 +354,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "galleryHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -362,11 +368,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "locationHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -375,11 +382,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "destinationHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -388,11 +396,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "faqHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -401,7 +410,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "breadcrumbLabel": {
             "type": "string"

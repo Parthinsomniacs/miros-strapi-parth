@@ -634,9 +634,9 @@ export interface ApiContactUsPageContactUsPage extends Struct.SingleTypeSchema {
     formFields: Schema.Attribute.Component<'contact.form-field', true>;
     formHeading: Schema.Attribute.String;
     formHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     formResetLabel: Schema.Attribute.String;
     formSubmitLabel: Schema.Attribute.String;
     formSuccessMessage: Schema.Attribute.Text;
@@ -655,9 +655,9 @@ export interface ApiContactUsPageContactUsPage extends Struct.SingleTypeSchema {
     sidebarEyebrow: Schema.Attribute.String;
     sidebarHeading: Schema.Attribute.String;
     sidebarHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     sidebarTabs: Schema.Attribute.Component<'contact.tab-panel', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -687,9 +687,9 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     destinationsEyebrow: Schema.Attribute.String;
     destinationsHeading: Schema.Attribute.String;
     destinationsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     destinationsProperties: Schema.Attribute.Component<
       'shared.property-card',
       true
@@ -701,13 +701,13 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     experiencesEyebrow: Schema.Attribute.String;
     experiencesHeading: Schema.Attribute.String;
     experiencesHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     heroHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h1'>;
+      Schema.Attribute.DefaultTo<'default'>;
     heroOverlayImage: Schema.Attribute.Media<'images'>;
     heroTitleLines: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -721,9 +721,9 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     offersEyebrow: Schema.Attribute.String;
     offersHeadingLines: Schema.Attribute.Text;
     offersHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     pressTickerItems: Schema.Attribute.Component<
       'home.press-ticker-item',
       true
@@ -733,25 +733,25 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     reelsEyebrow: Schema.Attribute.String;
     reelsHeading: Schema.Attribute.String;
     reelsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     servicesCards: Schema.Attribute.Component<'home.service-card', true>;
     servicesEyebrow: Schema.Attribute.String;
     servicesHeading: Schema.Attribute.String;
     servicesHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     showBookingCta: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     stayCircleVector: Schema.Attribute.Media<'images'>;
     stayEyebrow: Schema.Attribute.String;
     stayHeadingLines: Schema.Attribute.Text;
     stayHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     stayLead: Schema.Attribute.Text;
     stayPillars: Schema.Attribute.Component<'home.stay-pillar', true>;
     testimonials: Schema.Attribute.Component<'home.testimonial-item', true>;
@@ -775,9 +775,9 @@ export interface ApiJournalPageJournalPage extends Struct.SingleTypeSchema {
   attributes: {
     allHeading: Schema.Attribute.String;
     allHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     breadcrumbLabel: Schema.Attribute.String;
     commentFormCommentPlaceholder: Schema.Attribute.String;
     commentFormEmailPlaceholder: Schema.Attribute.String;
@@ -788,9 +788,9 @@ export interface ApiJournalPageJournalPage extends Struct.SingleTypeSchema {
     commentFormSuccessMessage: Schema.Attribute.Text;
     commentsHeading: Schema.Attribute.String;
     commentsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -798,9 +798,9 @@ export interface ApiJournalPageJournalPage extends Struct.SingleTypeSchema {
     hero: Schema.Attribute.Component<'shared.page-hero', false>;
     latestHeading: Schema.Attribute.String;
     latestHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     loadMoreLabel: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -811,9 +811,9 @@ export interface ApiJournalPageJournalPage extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     relatedHeading: Schema.Attribute.String;
     relatedHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     sortLabel: Schema.Attribute.String;
     sortOptions: Schema.Attribute.Text;
@@ -842,9 +842,9 @@ export interface ApiLegalPageLegalPage extends Struct.CollectionTypeSchema {
     desktopCopyMaxWidth: Schema.Attribute.Enumeration<['narrow', 'wide']> &
       Schema.Attribute.DefaultTo<'narrow'>;
     headingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h1'>;
+      Schema.Attribute.DefaultTo<'default'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -939,9 +939,9 @@ export interface ApiMirosCirclePageMirosCirclePage
     benefitsFootnote: Schema.Attribute.Text;
     benefitsHeading: Schema.Attribute.String;
     benefitsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     benefitsTiers: Schema.Attribute.Component<'miros-circle.tier-item', true>;
     breadcrumbLabel: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -951,9 +951,9 @@ export interface ApiMirosCirclePageMirosCirclePage
     destinationsEyebrow: Schema.Attribute.String;
     destinationsHeading: Schema.Attribute.String;
     destinationsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     destinationsItems: Schema.Attribute.Component<
       'miros-circle.destination-card',
       true
@@ -962,18 +962,18 @@ export interface ApiMirosCirclePageMirosCirclePage
     faqEyebrow: Schema.Attribute.String;
     faqHeading: Schema.Attribute.String;
     faqHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     faqItems: Schema.Attribute.Component<'shared.faq-item', true>;
     finalBackgroundImage: Schema.Attribute.Media<'images'>;
     finalCtaLabel: Schema.Attribute.String;
     finalEyebrow: Schema.Attribute.String;
     finalHeading: Schema.Attribute.Text;
     finalHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     formCheckInPlaceholder: Schema.Attribute.String;
     formCheckOutPlaceholder: Schema.Attribute.String;
     formCodePlaceholder: Schema.Attribute.String;
@@ -994,18 +994,18 @@ export interface ApiMirosCirclePageMirosCirclePage
     heroCards: Schema.Attribute.Component<'miros-circle.card-visual', true>;
     heroDesktopImage: Schema.Attribute.Media<'images'>;
     heroHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h1'>;
+      Schema.Attribute.DefaultTo<'default'>;
     heroMobileImage: Schema.Attribute.Media<'images'>;
     heroSubtitle: Schema.Attribute.Text;
     heroTitle: Schema.Attribute.String;
     howToBookEyebrow: Schema.Attribute.String;
     howToBookHeading: Schema.Attribute.String;
     howToBookHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     howToBookSteps: Schema.Attribute.Component<'miros-circle.step-item', true>;
     introCoBrandLabel: Schema.Attribute.String;
     introCoBrandLogo: Schema.Attribute.Media<'images'>;
@@ -1017,9 +1017,9 @@ export interface ApiMirosCirclePageMirosCirclePage
     introFounderRole: Schema.Attribute.String;
     introHeading: Schema.Attribute.String;
     introHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     introHighlights: Schema.Attribute.Component<
       'miros-circle.highlight-item',
       true
@@ -1034,9 +1034,9 @@ export interface ApiMirosCirclePageMirosCirclePage
     joinFullNamePlaceholder: Schema.Attribute.String;
     joinHeading: Schema.Attribute.Text;
     joinHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     joinMobilePlaceholder: Schema.Attribute.String;
     joinSubmitLabel: Schema.Attribute.String;
     joinSuccessMessage: Schema.Attribute.Text;
@@ -1131,9 +1131,9 @@ export interface ApiOffersPageOffersPage extends Struct.SingleTypeSchema {
     allOffersEyebrow: Schema.Attribute.String;
     allOffersHeading: Schema.Attribute.String;
     allOffersHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     allOffersTabs: Schema.Attribute.Text;
     breadcrumbLabel: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -1142,17 +1142,17 @@ export interface ApiOffersPageOffersPage extends Struct.SingleTypeSchema {
     featuredEyebrow: Schema.Attribute.String;
     featuredHeading: Schema.Attribute.String;
     featuredHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     helpStripDescription: Schema.Attribute.Text;
     helpStripEmailHref: Schema.Attribute.String;
     helpStripEmailLabel: Schema.Attribute.String;
     helpStripHeading: Schema.Attribute.String;
     helpStripHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h3'>;
+      Schema.Attribute.DefaultTo<'default'>;
     helpStripPhoneHref: Schema.Attribute.String;
     helpStripPhoneLabel: Schema.Attribute.String;
     hero: Schema.Attribute.Component<'shared.page-hero', false>;
@@ -1188,9 +1188,9 @@ export interface ApiOurStoryPageOurStoryPage extends Struct.SingleTypeSchema {
     beginningEyebrow: Schema.Attribute.String;
     beginningHeadingLines: Schema.Attribute.Text;
     beginningHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     breadcrumbLabel: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1200,17 +1200,17 @@ export interface ApiOurStoryPageOurStoryPage extends Struct.SingleTypeSchema {
     foundersEyebrow: Schema.Attribute.String;
     foundersHeading: Schema.Attribute.String;
     foundersHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     hero: Schema.Attribute.Component<'shared.page-hero', false>;
     islandsCards: Schema.Attribute.Component<'shared.property-card', true>;
     islandsEyebrow: Schema.Attribute.String;
     islandsHeading: Schema.Attribute.String;
     islandsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1220,9 +1220,9 @@ export interface ApiOurStoryPageOurStoryPage extends Struct.SingleTypeSchema {
     originBody: Schema.Attribute.Text;
     originEyebrow: Schema.Attribute.String;
     originHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     originHeadline: Schema.Attribute.String;
     originImage: Schema.Attribute.Media<'images'>;
     originStatement: Schema.Attribute.Text;
@@ -1230,9 +1230,9 @@ export interface ApiOurStoryPageOurStoryPage extends Struct.SingleTypeSchema {
     promiseEyebrow: Schema.Attribute.String;
     promiseHeadingLines: Schema.Attribute.Text;
     promiseHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     promiseItems: Schema.Attribute.Component<'our-story.promise-item', true>;
     promiseMobileHeading: Schema.Attribute.String;
     promiseSubtitle: Schema.Attribute.Text;
@@ -1242,9 +1242,9 @@ export interface ApiOurStoryPageOurStoryPage extends Struct.SingleTypeSchema {
     propertyIntroEyebrow: Schema.Attribute.String;
     propertyIntroHeadingLines: Schema.Attribute.Text;
     propertyIntroHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     propertyIntroMobileHeading: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
@@ -1318,9 +1318,9 @@ export interface ApiPressMediaPagePressMediaPage
     contactCardEyebrow: Schema.Attribute.String;
     contactCardHeading: Schema.Attribute.String;
     contactCardHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     contactCardPhoneHref: Schema.Attribute.String;
     contactCardPhoneLabel: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -1372,9 +1372,9 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     destinationEyebrow: Schema.Attribute.String;
     destinationHeading: Schema.Attribute.String;
     destinationHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     destinationImage: Schema.Attribute.Media<'images'>;
     experiencesCards: Schema.Attribute.Component<
       'property.experience-card',
@@ -1383,42 +1383,42 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     experiencesEyebrow: Schema.Attribute.String;
     experiencesHeading: Schema.Attribute.String;
     experiencesHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     experiencesMobileEyebrow: Schema.Attribute.String;
     experiencesMobileHeading: Schema.Attribute.String;
     experiencesNote: Schema.Attribute.String;
     faqEyebrow: Schema.Attribute.String;
     faqHeading: Schema.Attribute.String;
     faqHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     faqItems: Schema.Attribute.Component<'shared.faq-item', true>;
     galleryBottomWideImage: Schema.Attribute.Media<'images'>;
     galleryCtaLabel: Schema.Attribute.String;
     galleryEyebrow: Schema.Attribute.String;
     galleryHeading: Schema.Attribute.String;
     galleryHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     galleryMainImage: Schema.Attribute.Media<'images'>;
     galleryTopLeftImage: Schema.Attribute.Media<'images'>;
     galleryTopRightImage: Schema.Attribute.Media<'images'>;
     heroHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h1'>;
+      Schema.Attribute.DefaultTo<'default'>;
     introDescription: Schema.Attribute.Text;
     introDesktopImage: Schema.Attribute.Media<'images'>;
     introEyebrow: Schema.Attribute.String;
     introHeading: Schema.Attribute.Text;
     introHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     introMobileImage: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -1430,9 +1430,9 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     locationEyebrow: Schema.Attribute.String;
     locationHeading: Schema.Attribute.String;
     locationHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     locationLabel: Schema.Attribute.String & Schema.Attribute.Required;
     locationLatitude: Schema.Attribute.Float;
     locationLongitude: Schema.Attribute.Float;
@@ -1455,9 +1455,9 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     offersEyebrow: Schema.Attribute.String;
     offersHeadingLines: Schema.Attribute.Text;
     offersHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     overlayImage: Schema.Attribute.Media<'images'>;
     primaryImage: Schema.Attribute.Media<'images'>;
     propertyName: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1469,9 +1469,9 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     roomsEyebrow: Schema.Attribute.String;
     roomsHeading: Schema.Attribute.String;
     roomsHeadingTag: Schema.Attribute.Enumeration<
-      ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']
     > &
-      Schema.Attribute.DefaultTo<'h2'>;
+      Schema.Attribute.DefaultTo<'default'>;
     sectionTabs: Schema.Attribute.Component<'property.section-tab', true>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     showBookingCta: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;

@@ -1,240 +1,247 @@
 {
-  "kind": "singleType",
-  "collectionName": "home_pages",
-  "info": {
-    "singularName": "home-page",
-    "pluralName": "home-pages",
-    "displayName": "Home Page",
-    "description": "Homepage sections, hero, destinations, experiences, offers, testimonials, and CTA"
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "attributes": {
-    "seo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
-    "heroTitleLines": {
-      "type": "text",
-      "required": false
-    },
-    "heroOverlayImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "bookingFields": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.booking-field"
-    },
-    "bookingSubmitLabel": {
-      "type": "string",
-      "default": "Search"
-    },
-    "showBookingCta": {
-      "type": "boolean",
-      "default": true
-    },
-    "destinationsEyebrow": {
-      "type": "string"
-    },
-    "destinationsHeading": {
-      "type": "string"
-    },
-    "destinationsTabs": {
-      "type": "text"
-    },
-    "destinationsProperties": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.property-card"
-    },
-    "stayEyebrow": {
-      "type": "string"
-    },
-    "stayHeadingLines": {
-      "type": "text"
-    },
-    "stayLead": {
-      "type": "text"
-    },
-    "stayCircleVector": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "stayPillars": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.stay-pillar"
-    },
-    "servicesEyebrow": {
-      "type": "string"
-    },
-    "servicesHeading": {
-      "type": "string"
-    },
-    "servicesCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.service-card"
-    },
-    "experiencesEyebrow": {
-      "type": "string"
-    },
-    "experiencesHeading": {
-      "type": "string"
-    },
-    "experiencesCtaLabel": {
-      "type": "string"
-    },
-    "experiencesCtaHref": {
-      "type": "string"
-    },
-    "experiencesCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.experience-card"
-    },
-    "reelsEyebrow": {
-      "type": "string"
-    },
-    "reelsHeading": {
-      "type": "string"
-    },
-    "reelsCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.reel-card"
-    },
-    "offersEyebrow": {
-      "type": "string"
-    },
-    "offersHeadingLines": {
-      "type": "text"
-    },
-    "offersDescription": {
-      "type": "text"
-    },
-    "offersCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.offer-highlight-card"
-    },
-    "testimonials": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.testimonial-item"
-    },
-    "pressTickerItems": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.press-ticker-item"
-    },
-    "ctaBanner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta-banner"
-    },
-    "heroHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h1"
-    },
-    "destinationsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "stayHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "servicesHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "experiencesHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "reelsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "offersHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    }
-  }
+    "kind":  "singleType",
+    "collectionName":  "home_pages",
+    "info":  {
+                 "singularName":  "home-page",
+                 "pluralName":  "home-pages",
+                 "displayName":  "Home Page",
+                 "description":  "Homepage sections, hero, destinations, experiences, offers, testimonials, and CTA"
+             },
+    "options":  {
+                    "draftAndPublish":  false
+                },
+    "attributes":  {
+                       "seo":  {
+                                   "type":  "component",
+                                   "repeatable":  false,
+                                   "component":  "shared.seo"
+                               },
+                       "heroTitleLines":  {
+                                              "type":  "text",
+                                              "required":  false
+                                          },
+                       "heroOverlayImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "bookingFields":  {
+                                             "type":  "component",
+                                             "repeatable":  true,
+                                             "component":  "shared.booking-field"
+                                         },
+                       "bookingSubmitLabel":  {
+                                                  "type":  "string",
+                                                  "default":  "Search"
+                                              },
+                       "showBookingCta":  {
+                                              "type":  "boolean",
+                                              "default":  true
+                                          },
+                       "destinationsEyebrow":  {
+                                                   "type":  "string"
+                                               },
+                       "destinationsHeading":  {
+                                                   "type":  "string"
+                                               },
+                       "destinationsTabs":  {
+                                                "type":  "text"
+                                            },
+                       "destinationsProperties":  {
+                                                      "type":  "component",
+                                                      "repeatable":  true,
+                                                      "component":  "shared.property-card"
+                                                  },
+                       "stayEyebrow":  {
+                                           "type":  "string"
+                                       },
+                       "stayHeadingLines":  {
+                                                "type":  "text"
+                                            },
+                       "stayLead":  {
+                                        "type":  "text"
+                                    },
+                       "stayCircleVector":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "stayPillars":  {
+                                           "type":  "component",
+                                           "repeatable":  true,
+                                           "component":  "home.stay-pillar"
+                                       },
+                       "servicesEyebrow":  {
+                                               "type":  "string"
+                                           },
+                       "servicesHeading":  {
+                                               "type":  "string"
+                                           },
+                       "servicesCards":  {
+                                             "type":  "component",
+                                             "repeatable":  true,
+                                             "component":  "home.service-card"
+                                         },
+                       "experiencesEyebrow":  {
+                                                  "type":  "string"
+                                              },
+                       "experiencesHeading":  {
+                                                  "type":  "string"
+                                              },
+                       "experiencesCtaLabel":  {
+                                                   "type":  "string"
+                                               },
+                       "experiencesCtaHref":  {
+                                                  "type":  "string"
+                                              },
+                       "experiencesCards":  {
+                                                "type":  "component",
+                                                "repeatable":  true,
+                                                "component":  "home.experience-card"
+                                            },
+                       "reelsEyebrow":  {
+                                            "type":  "string"
+                                        },
+                       "reelsHeading":  {
+                                            "type":  "string"
+                                        },
+                       "reelsCards":  {
+                                          "type":  "component",
+                                          "repeatable":  true,
+                                          "component":  "home.reel-card"
+                                      },
+                       "offersEyebrow":  {
+                                             "type":  "string"
+                                         },
+                       "offersHeadingLines":  {
+                                                  "type":  "text"
+                                              },
+                       "offersDescription":  {
+                                                 "type":  "text"
+                                             },
+                       "offersCards":  {
+                                           "type":  "component",
+                                           "repeatable":  true,
+                                           "component":  "home.offer-highlight-card"
+                                       },
+                       "testimonials":  {
+                                            "type":  "component",
+                                            "repeatable":  true,
+                                            "component":  "home.testimonial-item"
+                                        },
+                       "pressTickerItems":  {
+                                                "type":  "component",
+                                                "repeatable":  true,
+                                                "component":  "home.press-ticker-item"
+                                            },
+                       "ctaBanner":  {
+                                         "type":  "component",
+                                         "repeatable":  false,
+                                         "component":  "shared.cta-banner"
+                                     },
+                       "heroHeadingTag":  {
+                                              "type":  "enumeration",
+                                              "enum":  [
+                                                           "default",
+                                                           "h1",
+                                                           "h2",
+                                                           "h3",
+                                                           "h4",
+                                                           "h5",
+                                                           "h6",
+                                                           "p"
+                                                       ],
+                                              "default":  "default"
+                                          },
+                       "destinationsHeadingTag":  {
+                                                      "type":  "enumeration",
+                                                      "enum":  [
+                                                                   "default",
+                                                                   "h1",
+                                                                   "h2",
+                                                                   "h3",
+                                                                   "h4",
+                                                                   "h5",
+                                                                   "h6",
+                                                                   "p"
+                                                               ],
+                                                      "default":  "default"
+                                                  },
+                       "stayHeadingTag":  {
+                                              "type":  "enumeration",
+                                              "enum":  [
+                                                           "default",
+                                                           "h1",
+                                                           "h2",
+                                                           "h3",
+                                                           "h4",
+                                                           "h5",
+                                                           "h6",
+                                                           "p"
+                                                       ],
+                                              "default":  "default"
+                                          },
+                       "servicesHeadingTag":  {
+                                                  "type":  "enumeration",
+                                                  "enum":  [
+                                                               "default",
+                                                               "h1",
+                                                               "h2",
+                                                               "h3",
+                                                               "h4",
+                                                               "h5",
+                                                               "h6",
+                                                               "p"
+                                                           ],
+                                                  "default":  "default"
+                                              },
+                       "experiencesHeadingTag":  {
+                                                     "type":  "enumeration",
+                                                     "enum":  [
+                                                                  "default",
+                                                                  "h1",
+                                                                  "h2",
+                                                                  "h3",
+                                                                  "h4",
+                                                                  "h5",
+                                                                  "h6",
+                                                                  "p"
+                                                              ],
+                                                     "default":  "default"
+                                                 },
+                       "reelsHeadingTag":  {
+                                               "type":  "enumeration",
+                                               "enum":  [
+                                                            "default",
+                                                            "h1",
+                                                            "h2",
+                                                            "h3",
+                                                            "h4",
+                                                            "h5",
+                                                            "h6",
+                                                            "p"
+                                                        ],
+                                               "default":  "default"
+                                           },
+                       "offersHeadingTag":  {
+                                                "type":  "enumeration",
+                                                "enum":  [
+                                                             "default",
+                                                             "h1",
+                                                             "h2",
+                                                             "h3",
+                                                             "h4",
+                                                             "h5",
+                                                             "h6",
+                                                             "p"
+                                                         ],
+                                                "default":  "default"
+                                            }
+                   }
 }

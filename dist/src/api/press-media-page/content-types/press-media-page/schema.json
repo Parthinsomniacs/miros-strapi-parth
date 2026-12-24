@@ -4,8 +4,8 @@
     "info": {
         "singularName": "press-media-page",
         "pluralName": "press-media-pages",
-        "displayName": "Press & Media Page",
-        "description": "Press & Media listing page copy, tabs, and media contact"
+        "displayName": "Press \u0026 Media Page",
+        "description": "Press \u0026 Media listing page copy, tabs, and media contact"
     },
     "options": {
         "draftAndPublish": false
@@ -56,6 +56,7 @@
         "contactCardHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -64,7 +65,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "breadcrumbLabel": {
             "type": "string"

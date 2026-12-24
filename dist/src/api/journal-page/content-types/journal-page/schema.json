@@ -71,6 +71,7 @@
         "latestHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -79,11 +80,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "allHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -92,11 +94,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "relatedHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -105,11 +108,12 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "commentsHeadingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -118,7 +122,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h2"
+            "default": "default"
         },
         "breadcrumbLabel": {
             "type": "string"

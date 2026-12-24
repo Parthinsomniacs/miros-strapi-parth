@@ -5,7 +5,7 @@
         "singularName": "legal-page",
         "pluralName": "legal-pages",
         "displayName": "Legal Page",
-        "description": "Privacy, Terms & Conditions, Cancellation, and Cookie policy pages"
+        "description": "Privacy, Terms \u0026 Conditions, Cancellation, and Cookie policy pages"
     },
     "options": {
         "draftAndPublish": false
@@ -46,6 +46,7 @@
         "headingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -54,7 +55,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h1"
+            "default": "default"
         },
         "breadcrumbLabel": {
             "type": "string"

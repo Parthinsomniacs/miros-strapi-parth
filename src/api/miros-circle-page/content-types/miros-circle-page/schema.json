@@ -1,375 +1,383 @@
 {
-  "kind": "singleType",
-  "collectionName": "miros_circle_pages",
-  "info": {
-    "singularName": "miros-circle-page",
-    "pluralName": "miros-circle-pages",
-    "displayName": "Miros Circle Page",
-    "description": "Miros Circle loyalty programme page content and tiers"
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "attributes": {
-    "seo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
-    "heroTitle": {
-      "type": "string"
-    },
-    "heroSubtitle": {
-      "type": "text"
-    },
-    "heroDesktopImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "heroMobileImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "heroCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.card-visual"
-    },
-    "stickyTabs": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.section-tab"
-    },
-    "stickyCtaLabel": {
-      "type": "string"
-    },
-    "introEyebrow": {
-      "type": "string"
-    },
-    "introHeading": {
-      "type": "string"
-    },
-    "introDescription": {
-      "type": "text"
-    },
-    "introHighlights": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.highlight-item"
-    },
-    "introCoBrandLabel": {
-      "type": "string"
-    },
-    "introCoBrandLogo": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "introFounderQuote": {
-      "type": "text"
-    },
-    "introFounderName": {
-      "type": "string"
-    },
-    "introFounderRole": {
-      "type": "string"
-    },
-    "introFounderImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "benefitsEyebrow": {
-      "type": "string"
-    },
-    "benefitsHeading": {
-      "type": "string"
-    },
-    "benefitsDescription": {
-      "type": "text"
-    },
-    "benefitsTiers": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.tier-item"
-    },
-    "benefitsFootnote": {
-      "type": "text"
-    },
-    "joinEyebrow": {
-      "type": "string"
-    },
-    "joinHeading": {
-      "type": "text"
-    },
-    "joinDescription": {
-      "type": "text"
-    },
-    "joinWays": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.join-way"
-    },
-    "joinFormHeading": {
-      "type": "string"
-    },
-    "joinFullNamePlaceholder": {
-      "type": "string"
-    },
-    "joinMobilePlaceholder": {
-      "type": "string"
-    },
-    "joinEmailPlaceholder": {
-      "type": "string"
-    },
-    "joinTierPlaceholder": {
-      "type": "string"
-    },
-    "joinTierOptions": {
-      "type": "text"
-    },
-    "joinConsentLabel": {
-      "type": "text"
-    },
-    "joinSubmitLabel": {
-      "type": "string"
-    },
-    "joinSuccessMessage": {
-      "type": "text"
-    },
-    "joinCallPrompt": {
-      "type": "string"
-    },
-    "joinCallHref": {
-      "type": "string"
-    },
-    "howToBookEyebrow": {
-      "type": "string"
-    },
-    "howToBookHeading": {
-      "type": "string"
-    },
-    "howToBookSteps": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.step-item"
-    },
-    "formEyebrow": {
-      "type": "string"
-    },
-    "formHeading": {
-      "type": "string"
-    },
-    "formDescription": {
-      "type": "text"
-    },
-    "formFullNamePlaceholder": {
-      "type": "string"
-    },
-    "formMobilePlaceholder": {
-      "type": "string"
-    },
-    "formProjectPlaceholder": {
-      "type": "string"
-    },
-    "formDestinationPlaceholder": {
-      "type": "string"
-    },
-    "formDestinationOptions": {
-      "type": "text"
-    },
-    "formCheckInPlaceholder": {
-      "type": "string"
-    },
-    "formCheckOutPlaceholder": {
-      "type": "string"
-    },
-    "formGuestsPlaceholder": {
-      "type": "string"
-    },
-    "formGuestsOptions": {
-      "type": "text"
-    },
-    "formCodePlaceholder": {
-      "type": "string"
-    },
-    "formSubmitLabel": {
-      "type": "string"
-    },
-    "formResetLabel": {
-      "type": "string"
-    },
-    "formDisclaimer": {
-      "type": "text"
-    },
-    "formSuccessMessage": {
-      "type": "text"
-    },
-    "destinationsEyebrow": {
-      "type": "string"
-    },
-    "destinationsHeading": {
-      "type": "string"
-    },
-    "destinationsDescription": {
-      "type": "text"
-    },
-    "destinationsItems": {
-      "type": "component",
-      "repeatable": true,
-      "component": "miros-circle.destination-card"
-    },
-    "destinationsOpeningSoon": {
-      "type": "string"
-    },
-    "faqEyebrow": {
-      "type": "string"
-    },
-    "faqHeading": {
-      "type": "string"
-    },
-    "faqItems": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.faq-item"
-    },
-    "finalEyebrow": {
-      "type": "string"
-    },
-    "finalHeading": {
-      "type": "text"
-    },
-    "finalCtaLabel": {
-      "type": "string"
-    },
-    "finalBackgroundImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "heroHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h1"
-    },
-    "introHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "benefitsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "joinHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "howToBookHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "destinationsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "faqHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "finalHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "breadcrumbLabel": {
-      "type": "string"
-    }
-  }
+    "kind":  "singleType",
+    "collectionName":  "miros_circle_pages",
+    "info":  {
+                 "singularName":  "miros-circle-page",
+                 "pluralName":  "miros-circle-pages",
+                 "displayName":  "Miros Circle Page",
+                 "description":  "Miros Circle loyalty programme page content and tiers"
+             },
+    "options":  {
+                    "draftAndPublish":  false
+                },
+    "attributes":  {
+                       "seo":  {
+                                   "type":  "component",
+                                   "repeatable":  false,
+                                   "component":  "shared.seo"
+                               },
+                       "heroTitle":  {
+                                         "type":  "string"
+                                     },
+                       "heroSubtitle":  {
+                                            "type":  "text"
+                                        },
+                       "heroDesktopImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "heroMobileImage":  {
+                                               "type":  "media",
+                                               "multiple":  false,
+                                               "required":  false,
+                                               "allowedTypes":  [
+                                                                    "images"
+                                                                ]
+                                           },
+                       "heroCards":  {
+                                         "type":  "component",
+                                         "repeatable":  true,
+                                         "component":  "miros-circle.card-visual"
+                                     },
+                       "stickyTabs":  {
+                                          "type":  "component",
+                                          "repeatable":  true,
+                                          "component":  "property.section-tab"
+                                      },
+                       "stickyCtaLabel":  {
+                                              "type":  "string"
+                                          },
+                       "introEyebrow":  {
+                                            "type":  "string"
+                                        },
+                       "introHeading":  {
+                                            "type":  "string"
+                                        },
+                       "introDescription":  {
+                                                "type":  "text"
+                                            },
+                       "introHighlights":  {
+                                               "type":  "component",
+                                               "repeatable":  true,
+                                               "component":  "miros-circle.highlight-item"
+                                           },
+                       "introCoBrandLabel":  {
+                                                 "type":  "string"
+                                             },
+                       "introCoBrandLogo":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "introFounderQuote":  {
+                                                 "type":  "text"
+                                             },
+                       "introFounderName":  {
+                                                "type":  "string"
+                                            },
+                       "introFounderRole":  {
+                                                "type":  "string"
+                                            },
+                       "introFounderImage":  {
+                                                 "type":  "media",
+                                                 "multiple":  false,
+                                                 "required":  false,
+                                                 "allowedTypes":  [
+                                                                      "images"
+                                                                  ]
+                                             },
+                       "benefitsEyebrow":  {
+                                               "type":  "string"
+                                           },
+                       "benefitsHeading":  {
+                                               "type":  "string"
+                                           },
+                       "benefitsDescription":  {
+                                                   "type":  "text"
+                                               },
+                       "benefitsTiers":  {
+                                             "type":  "component",
+                                             "repeatable":  true,
+                                             "component":  "miros-circle.tier-item"
+                                         },
+                       "benefitsFootnote":  {
+                                                "type":  "text"
+                                            },
+                       "joinEyebrow":  {
+                                           "type":  "string"
+                                       },
+                       "joinHeading":  {
+                                           "type":  "text"
+                                       },
+                       "joinDescription":  {
+                                               "type":  "text"
+                                           },
+                       "joinWays":  {
+                                        "type":  "component",
+                                        "repeatable":  true,
+                                        "component":  "miros-circle.join-way"
+                                    },
+                       "joinFormHeading":  {
+                                               "type":  "string"
+                                           },
+                       "joinFullNamePlaceholder":  {
+                                                       "type":  "string"
+                                                   },
+                       "joinMobilePlaceholder":  {
+                                                     "type":  "string"
+                                                 },
+                       "joinEmailPlaceholder":  {
+                                                    "type":  "string"
+                                                },
+                       "joinTierPlaceholder":  {
+                                                   "type":  "string"
+                                               },
+                       "joinTierOptions":  {
+                                               "type":  "text"
+                                           },
+                       "joinConsentLabel":  {
+                                                "type":  "text"
+                                            },
+                       "joinSubmitLabel":  {
+                                               "type":  "string"
+                                           },
+                       "joinSuccessMessage":  {
+                                                  "type":  "text"
+                                              },
+                       "joinCallPrompt":  {
+                                              "type":  "string"
+                                          },
+                       "joinCallHref":  {
+                                            "type":  "string"
+                                        },
+                       "howToBookEyebrow":  {
+                                                "type":  "string"
+                                            },
+                       "howToBookHeading":  {
+                                                "type":  "string"
+                                            },
+                       "howToBookSteps":  {
+                                              "type":  "component",
+                                              "repeatable":  true,
+                                              "component":  "miros-circle.step-item"
+                                          },
+                       "formEyebrow":  {
+                                           "type":  "string"
+                                       },
+                       "formHeading":  {
+                                           "type":  "string"
+                                       },
+                       "formDescription":  {
+                                               "type":  "text"
+                                           },
+                       "formFullNamePlaceholder":  {
+                                                       "type":  "string"
+                                                   },
+                       "formMobilePlaceholder":  {
+                                                     "type":  "string"
+                                                 },
+                       "formProjectPlaceholder":  {
+                                                      "type":  "string"
+                                                  },
+                       "formDestinationPlaceholder":  {
+                                                          "type":  "string"
+                                                      },
+                       "formDestinationOptions":  {
+                                                      "type":  "text"
+                                                  },
+                       "formCheckInPlaceholder":  {
+                                                      "type":  "string"
+                                                  },
+                       "formCheckOutPlaceholder":  {
+                                                       "type":  "string"
+                                                   },
+                       "formGuestsPlaceholder":  {
+                                                     "type":  "string"
+                                                 },
+                       "formGuestsOptions":  {
+                                                 "type":  "text"
+                                             },
+                       "formCodePlaceholder":  {
+                                                   "type":  "string"
+                                               },
+                       "formSubmitLabel":  {
+                                               "type":  "string"
+                                           },
+                       "formResetLabel":  {
+                                              "type":  "string"
+                                          },
+                       "formDisclaimer":  {
+                                              "type":  "text"
+                                          },
+                       "formSuccessMessage":  {
+                                                  "type":  "text"
+                                              },
+                       "destinationsEyebrow":  {
+                                                   "type":  "string"
+                                               },
+                       "destinationsHeading":  {
+                                                   "type":  "string"
+                                               },
+                       "destinationsDescription":  {
+                                                       "type":  "text"
+                                                   },
+                       "destinationsItems":  {
+                                                 "type":  "component",
+                                                 "repeatable":  true,
+                                                 "component":  "miros-circle.destination-card"
+                                             },
+                       "destinationsOpeningSoon":  {
+                                                       "type":  "string"
+                                                   },
+                       "faqEyebrow":  {
+                                          "type":  "string"
+                                      },
+                       "faqHeading":  {
+                                          "type":  "string"
+                                      },
+                       "faqItems":  {
+                                        "type":  "component",
+                                        "repeatable":  true,
+                                        "component":  "shared.faq-item"
+                                    },
+                       "finalEyebrow":  {
+                                            "type":  "string"
+                                        },
+                       "finalHeading":  {
+                                            "type":  "text"
+                                        },
+                       "finalCtaLabel":  {
+                                             "type":  "string"
+                                         },
+                       "finalBackgroundImage":  {
+                                                    "type":  "media",
+                                                    "multiple":  false,
+                                                    "required":  false,
+                                                    "allowedTypes":  [
+                                                                         "images"
+                                                                     ]
+                                                },
+                       "heroHeadingTag":  {
+                                              "type":  "enumeration",
+                                              "enum":  [
+                                                           "default",
+                                                           "h1",
+                                                           "h2",
+                                                           "h3",
+                                                           "h4",
+                                                           "h5",
+                                                           "h6",
+                                                           "p"
+                                                       ],
+                                              "default":  "default"
+                                          },
+                       "introHeadingTag":  {
+                                               "type":  "enumeration",
+                                               "enum":  [
+                                                            "default",
+                                                            "h1",
+                                                            "h2",
+                                                            "h3",
+                                                            "h4",
+                                                            "h5",
+                                                            "h6",
+                                                            "p"
+                                                        ],
+                                               "default":  "default"
+                                           },
+                       "benefitsHeadingTag":  {
+                                                  "type":  "enumeration",
+                                                  "enum":  [
+                                                               "default",
+                                                               "h1",
+                                                               "h2",
+                                                               "h3",
+                                                               "h4",
+                                                               "h5",
+                                                               "h6",
+                                                               "p"
+                                                           ],
+                                                  "default":  "default"
+                                              },
+                       "joinHeadingTag":  {
+                                              "type":  "enumeration",
+                                              "enum":  [
+                                                           "default",
+                                                           "h1",
+                                                           "h2",
+                                                           "h3",
+                                                           "h4",
+                                                           "h5",
+                                                           "h6",
+                                                           "p"
+                                                       ],
+                                              "default":  "default"
+                                          },
+                       "howToBookHeadingTag":  {
+                                                   "type":  "enumeration",
+                                                   "enum":  [
+                                                                "default",
+                                                                "h1",
+                                                                "h2",
+                                                                "h3",
+                                                                "h4",
+                                                                "h5",
+                                                                "h6",
+                                                                "p"
+                                                            ],
+                                                   "default":  "default"
+                                               },
+                       "destinationsHeadingTag":  {
+                                                      "type":  "enumeration",
+                                                      "enum":  [
+                                                                   "default",
+                                                                   "h1",
+                                                                   "h2",
+                                                                   "h3",
+                                                                   "h4",
+                                                                   "h5",
+                                                                   "h6",
+                                                                   "p"
+                                                               ],
+                                                      "default":  "default"
+                                                  },
+                       "faqHeadingTag":  {
+                                             "type":  "enumeration",
+                                             "enum":  [
+                                                          "default",
+                                                          "h1",
+                                                          "h2",
+                                                          "h3",
+                                                          "h4",
+                                                          "h5",
+                                                          "h6",
+                                                          "p"
+                                                      ],
+                                             "default":  "default"
+                                         },
+                       "finalHeadingTag":  {
+                                               "type":  "enumeration",
+                                               "enum":  [
+                                                            "default",
+                                                            "h1",
+                                                            "h2",
+                                                            "h3",
+                                                            "h4",
+                                                            "h5",
+                                                            "h6",
+                                                            "p"
+                                                        ],
+                                               "default":  "default"
+                                           },
+                       "breadcrumbLabel":  {
+                                               "type":  "string"
+                                           }
+                   }
 }

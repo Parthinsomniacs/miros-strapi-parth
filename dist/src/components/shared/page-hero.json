@@ -32,6 +32,7 @@
         "headingTag": {
             "type": "enumeration",
             "enum": [
+                "default",
                 "h1",
                 "h2",
                 "h3",
@@ -40,7 +41,7 @@
                 "h6",
                 "p"
             ],
-            "default": "h1"
+            "default": "default"
         }
     }
 }

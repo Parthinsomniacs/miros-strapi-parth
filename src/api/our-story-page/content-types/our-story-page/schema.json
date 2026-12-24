@@ -1,210 +1,216 @@
 {
-  "kind": "singleType",
-  "collectionName": "our_story_pages",
-  "info": {
-    "singularName": "our-story-page",
-    "pluralName": "our-story-pages",
-    "displayName": "Our Story Page",
-    "description": "Our Story page sections, founders, beliefs, and islands"
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "attributes": {
-    "seo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
-    "hero": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.page-hero"
-    },
-    "beginningEyebrow": {
-      "type": "string"
-    },
-    "beginningHeadingLines": {
-      "type": "text"
-    },
-    "beginningDescription": {
-      "type": "text"
-    },
-    "originEyebrow": {
-      "type": "string"
-    },
-    "originHeadline": {
-      "type": "string"
-    },
-    "originStatement": {
-      "type": "text"
-    },
-    "originBody": {
-      "type": "text"
-    },
-    "originImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "promiseEyebrow": {
-      "type": "string"
-    },
-    "promiseHeadingLines": {
-      "type": "text"
-    },
-    "promiseMobileHeading": {
-      "type": "string"
-    },
-    "promiseSubtitle": {
-      "type": "text"
-    },
-    "promiseClosingLine": {
-      "type": "string"
-    },
-    "promiseItems": {
-      "type": "component",
-      "repeatable": true,
-      "component": "our-story.promise-item"
-    },
-    "foundersEyebrow": {
-      "type": "string"
-    },
-    "foundersHeading": {
-      "type": "string"
-    },
-    "founders": {
-      "type": "component",
-      "repeatable": true,
-      "component": "our-story.founder-item"
-    },
-    "islandsEyebrow": {
-      "type": "string"
-    },
-    "islandsHeading": {
-      "type": "string"
-    },
-    "islandsCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.property-card"
-    },
-    "propertyIntroEyebrow": {
-      "type": "string"
-    },
-    "propertyIntroHeadingLines": {
-      "type": "text"
-    },
-    "propertyIntroMobileHeading": {
-      "type": "string"
-    },
-    "propertyIntroDescription": {
-      "type": "text"
-    },
-    "propertyIntroCollageDesktop": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "propertyIntroCollageMobile": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "ctaBanner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta-banner"
-    },
-    "beginningHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "originHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "promiseHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "foundersHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "islandsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "propertyIntroHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "breadcrumbLabel": {
-      "type": "string"
-    }
-  }
+    "kind":  "singleType",
+    "collectionName":  "our_story_pages",
+    "info":  {
+                 "singularName":  "our-story-page",
+                 "pluralName":  "our-story-pages",
+                 "displayName":  "Our Story Page",
+                 "description":  "Our Story page sections, founders, beliefs, and islands"
+             },
+    "options":  {
+                    "draftAndPublish":  false
+                },
+    "attributes":  {
+                       "seo":  {
+                                   "type":  "component",
+                                   "repeatable":  false,
+                                   "component":  "shared.seo"
+                               },
+                       "hero":  {
+                                    "type":  "component",
+                                    "repeatable":  false,
+                                    "component":  "shared.page-hero"
+                                },
+                       "beginningEyebrow":  {
+                                                "type":  "string"
+                                            },
+                       "beginningHeadingLines":  {
+                                                     "type":  "text"
+                                                 },
+                       "beginningDescription":  {
+                                                    "type":  "text"
+                                                },
+                       "originEyebrow":  {
+                                             "type":  "string"
+                                         },
+                       "originHeadline":  {
+                                              "type":  "string"
+                                          },
+                       "originStatement":  {
+                                               "type":  "text"
+                                           },
+                       "originBody":  {
+                                          "type":  "text"
+                                      },
+                       "originImage":  {
+                                           "type":  "media",
+                                           "multiple":  false,
+                                           "required":  false,
+                                           "allowedTypes":  [
+                                                                "images"
+                                                            ]
+                                       },
+                       "promiseEyebrow":  {
+                                              "type":  "string"
+                                          },
+                       "promiseHeadingLines":  {
+                                                   "type":  "text"
+                                               },
+                       "promiseMobileHeading":  {
+                                                    "type":  "string"
+                                                },
+                       "promiseSubtitle":  {
+                                               "type":  "text"
+                                           },
+                       "promiseClosingLine":  {
+                                                  "type":  "string"
+                                              },
+                       "promiseItems":  {
+                                            "type":  "component",
+                                            "repeatable":  true,
+                                            "component":  "our-story.promise-item"
+                                        },
+                       "foundersEyebrow":  {
+                                               "type":  "string"
+                                           },
+                       "foundersHeading":  {
+                                               "type":  "string"
+                                           },
+                       "founders":  {
+                                        "type":  "component",
+                                        "repeatable":  true,
+                                        "component":  "our-story.founder-item"
+                                    },
+                       "islandsEyebrow":  {
+                                              "type":  "string"
+                                          },
+                       "islandsHeading":  {
+                                              "type":  "string"
+                                          },
+                       "islandsCards":  {
+                                            "type":  "component",
+                                            "repeatable":  true,
+                                            "component":  "shared.property-card"
+                                        },
+                       "propertyIntroEyebrow":  {
+                                                    "type":  "string"
+                                                },
+                       "propertyIntroHeadingLines":  {
+                                                         "type":  "text"
+                                                     },
+                       "propertyIntroMobileHeading":  {
+                                                          "type":  "string"
+                                                      },
+                       "propertyIntroDescription":  {
+                                                        "type":  "text"
+                                                    },
+                       "propertyIntroCollageDesktop":  {
+                                                           "type":  "media",
+                                                           "multiple":  false,
+                                                           "required":  false,
+                                                           "allowedTypes":  [
+                                                                                "images"
+                                                                            ]
+                                                       },
+                       "propertyIntroCollageMobile":  {
+                                                          "type":  "media",
+                                                          "multiple":  false,
+                                                          "required":  false,
+                                                          "allowedTypes":  [
+                                                                               "images"
+                                                                           ]
+                                                      },
+                       "ctaBanner":  {
+                                         "type":  "component",
+                                         "repeatable":  false,
+                                         "component":  "shared.cta-banner"
+                                     },
+                       "beginningHeadingTag":  {
+                                                   "type":  "enumeration",
+                                                   "enum":  [
+                                                                "default",
+                                                                "h1",
+                                                                "h2",
+                                                                "h3",
+                                                                "h4",
+                                                                "h5",
+                                                                "h6",
+                                                                "p"
+                                                            ],
+                                                   "default":  "default"
+                                               },
+                       "originHeadingTag":  {
+                                                "type":  "enumeration",
+                                                "enum":  [
+                                                             "default",
+                                                             "h1",
+                                                             "h2",
+                                                             "h3",
+                                                             "h4",
+                                                             "h5",
+                                                             "h6",
+                                                             "p"
+                                                         ],
+                                                "default":  "default"
+                                            },
+                       "promiseHeadingTag":  {
+                                                 "type":  "enumeration",
+                                                 "enum":  [
+                                                              "default",
+                                                              "h1",
+                                                              "h2",
+                                                              "h3",
+                                                              "h4",
+                                                              "h5",
+                                                              "h6",
+                                                              "p"
+                                                          ],
+                                                 "default":  "default"
+                                             },
+                       "foundersHeadingTag":  {
+                                                  "type":  "enumeration",
+                                                  "enum":  [
+                                                               "default",
+                                                               "h1",
+                                                               "h2",
+                                                               "h3",
+                                                               "h4",
+                                                               "h5",
+                                                               "h6",
+                                                               "p"
+                                                           ],
+                                                  "default":  "default"
+                                              },
+                       "islandsHeadingTag":  {
+                                                 "type":  "enumeration",
+                                                 "enum":  [
+                                                              "default",
+                                                              "h1",
+                                                              "h2",
+                                                              "h3",
+                                                              "h4",
+                                                              "h5",
+                                                              "h6",
+                                                              "p"
+                                                          ],
+                                                 "default":  "default"
+                                             },
+                       "propertyIntroHeadingTag":  {
+                                                       "type":  "enumeration",
+                                                       "enum":  [
+                                                                    "default",
+                                                                    "h1",
+                                                                    "h2",
+                                                                    "h3",
+                                                                    "h4",
+                                                                    "h5",
+                                                                    "h6",
+                                                                    "p"
+                                                                ],
+                                                       "default":  "default"
+                                                   },
+                       "breadcrumbLabel":  {
+                                               "type":  "string"
+                                           }
+                   }
 }

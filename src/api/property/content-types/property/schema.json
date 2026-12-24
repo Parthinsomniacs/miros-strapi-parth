@@ -1,410 +1,419 @@
 {
-  "kind": "collectionType",
-  "collectionName": "properties",
-  "info": {
-    "singularName": "property",
-    "pluralName": "properties",
-    "displayName": "Property",
-    "description": "MIROS Hospitality properties and resorts"
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "attributes": {
-    "slug": {
-      "type": "string",
-      "required": true,
-      "unique": true
-    },
-    "sortOrder": {
-      "type": "integer",
-      "default": 0
-    },
-    "seo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
-    "propertyName": {
-      "type": "string",
-      "required": true
-    },
-    "locationLabel": {
-      "type": "string",
-      "required": true
-    },
-    "city": {
-      "type": "string"
-    },
-    "publishStatus": {
-      "type": "enumeration",
-      "enum": [
-        "published",
-        "draft"
-      ],
-      "default": "published",
-      "required": true
-    },
-    "primaryImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "overlayImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "bookingFields": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.booking-field"
-    },
-    "bookingSubmitLabel": {
-      "type": "string",
-      "default": "Search"
-    },
-    "showBookingCta": {
-      "type": "boolean",
-      "default": true
-    },
-    "sectionTabs": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.section-tab"
-    },
-    "introEyebrow": {
-      "type": "string"
-    },
-    "introHeading": {
-      "type": "text"
-    },
-    "introDescription": {
-      "type": "text"
-    },
-    "introDesktopImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "introMobileImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "roomsEyebrow": {
-      "type": "string"
-    },
-    "roomsHeading": {
-      "type": "string"
-    },
-    "rooms": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.room"
-    },
-    "offersEyebrow": {
-      "type": "string"
-    },
-    "offersHeadingLines": {
-      "type": "text"
-    },
-    "offersDescription": {
-      "type": "text"
-    },
-    "offersCtaLabel": {
-      "type": "string"
-    },
-    "offersCtaHref": {
-      "type": "string"
-    },
-    "offersCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.offer-highlight-card"
-    },
-    "experiencesEyebrow": {
-      "type": "string"
-    },
-    "experiencesHeading": {
-      "type": "string"
-    },
-    "experiencesMobileEyebrow": {
-      "type": "string"
-    },
-    "experiencesMobileHeading": {
-      "type": "string"
-    },
-    "experiencesCards": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.experience-card"
-    },
-    "moreExperiencesHeading": {
-      "type": "string"
-    },
-    "moreExperiences": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.more-experience-item"
-    },
-    "experiencesNote": {
-      "type": "string"
-    },
-    "galleryEyebrow": {
-      "type": "string"
-    },
-    "galleryHeading": {
-      "type": "string"
-    },
-    "galleryCtaLabel": {
-      "type": "string"
-    },
-    "galleryMainImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "galleryTopLeftImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "galleryTopRightImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "galleryBottomWideImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "locationEyebrow": {
-      "type": "string"
-    },
-    "locationHeading": {
-      "type": "string"
-    },
-    "locationMapImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "locationLatitude": {
-      "type": "float"
-    },
-    "locationLongitude": {
-      "type": "float"
-    },
-    "locationMarkerLabel": {
-      "type": "string"
-    },
-    "locationCityLabel": {
-      "type": "string"
-    },
-    "locationParkLabel": {
-      "type": "string"
-    },
-    "locationRoadLabel1": {
-      "type": "string"
-    },
-    "locationRoadLabel2": {
-      "type": "string"
-    },
-    "locationScaleLabel": {
-      "type": "string"
-    },
-    "locationRows": {
-      "type": "component",
-      "repeatable": true,
-      "component": "property.location-row"
-    },
-    "destinationEyebrow": {
-      "type": "string"
-    },
-    "destinationHeading": {
-      "type": "string"
-    },
-    "destinationDescription": {
-      "type": "text"
-    },
-    "destinationConnectedLabel": {
-      "type": "string"
-    },
-    "destinationConnectedPlaces": {
-      "type": "string"
-    },
-    "destinationImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "faqEyebrow": {
-      "type": "string"
-    },
-    "faqHeading": {
-      "type": "string"
-    },
-    "faqItems": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.faq-item"
-    },
-    "ctaBanner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta-banner"
-    },
-    "heroHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h1"
-    },
-    "introHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "roomsHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "offersHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "experiencesHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "galleryHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "locationHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "destinationHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "faqHeadingTag": {
-      "type": "enumeration",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p"
-      ],
-      "default": "h2"
-    },
-    "breadcrumbLabel": {
-      "type": "string"
-    }
-  }
+    "kind":  "collectionType",
+    "collectionName":  "properties",
+    "info":  {
+                 "singularName":  "property",
+                 "pluralName":  "properties",
+                 "displayName":  "Property",
+                 "description":  "MIROS Hospitality properties and resorts"
+             },
+    "options":  {
+                    "draftAndPublish":  false
+                },
+    "attributes":  {
+                       "slug":  {
+                                    "type":  "string",
+                                    "required":  true,
+                                    "unique":  true
+                                },
+                       "sortOrder":  {
+                                         "type":  "integer",
+                                         "default":  0
+                                     },
+                       "seo":  {
+                                   "type":  "component",
+                                   "repeatable":  false,
+                                   "component":  "shared.seo"
+                               },
+                       "propertyName":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "locationLabel":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "city":  {
+                                    "type":  "string"
+                                },
+                       "publishStatus":  {
+                                             "type":  "enumeration",
+                                             "enum":  [
+                                                          "published",
+                                                          "draft"
+                                                      ],
+                                             "default":  "published",
+                                             "required":  true
+                                         },
+                       "primaryImage":  {
+                                            "type":  "media",
+                                            "multiple":  false,
+                                            "required":  false,
+                                            "allowedTypes":  [
+                                                                 "images"
+                                                             ]
+                                        },
+                       "overlayImage":  {
+                                            "type":  "media",
+                                            "multiple":  false,
+                                            "required":  false,
+                                            "allowedTypes":  [
+                                                                 "images"
+                                                             ]
+                                        },
+                       "bookingFields":  {
+                                             "type":  "component",
+                                             "repeatable":  true,
+                                             "component":  "shared.booking-field"
+                                         },
+                       "bookingSubmitLabel":  {
+                                                  "type":  "string",
+                                                  "default":  "Search"
+                                              },
+                       "showBookingCta":  {
+                                              "type":  "boolean",
+                                              "default":  true
+                                          },
+                       "sectionTabs":  {
+                                           "type":  "component",
+                                           "repeatable":  true,
+                                           "component":  "property.section-tab"
+                                       },
+                       "introEyebrow":  {
+                                            "type":  "string"
+                                        },
+                       "introHeading":  {
+                                            "type":  "text"
+                                        },
+                       "introDescription":  {
+                                                "type":  "text"
+                                            },
+                       "introDesktopImage":  {
+                                                 "type":  "media",
+                                                 "multiple":  false,
+                                                 "required":  false,
+                                                 "allowedTypes":  [
+                                                                      "images"
+                                                                  ]
+                                             },
+                       "introMobileImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "roomsEyebrow":  {
+                                            "type":  "string"
+                                        },
+                       "roomsHeading":  {
+                                            "type":  "string"
+                                        },
+                       "rooms":  {
+                                     "type":  "component",
+                                     "repeatable":  true,
+                                     "component":  "property.room"
+                                 },
+                       "offersEyebrow":  {
+                                             "type":  "string"
+                                         },
+                       "offersHeadingLines":  {
+                                                  "type":  "text"
+                                              },
+                       "offersDescription":  {
+                                                 "type":  "text"
+                                             },
+                       "offersCtaLabel":  {
+                                              "type":  "string"
+                                          },
+                       "offersCtaHref":  {
+                                             "type":  "string"
+                                         },
+                       "offersCards":  {
+                                           "type":  "component",
+                                           "repeatable":  true,
+                                           "component":  "home.offer-highlight-card"
+                                       },
+                       "experiencesEyebrow":  {
+                                                  "type":  "string"
+                                              },
+                       "experiencesHeading":  {
+                                                  "type":  "string"
+                                              },
+                       "experiencesMobileEyebrow":  {
+                                                        "type":  "string"
+                                                    },
+                       "experiencesMobileHeading":  {
+                                                        "type":  "string"
+                                                    },
+                       "experiencesCards":  {
+                                                "type":  "component",
+                                                "repeatable":  true,
+                                                "component":  "property.experience-card"
+                                            },
+                       "moreExperiencesHeading":  {
+                                                      "type":  "string"
+                                                  },
+                       "moreExperiences":  {
+                                               "type":  "component",
+                                               "repeatable":  true,
+                                               "component":  "property.more-experience-item"
+                                           },
+                       "experiencesNote":  {
+                                               "type":  "string"
+                                           },
+                       "galleryEyebrow":  {
+                                              "type":  "string"
+                                          },
+                       "galleryHeading":  {
+                                              "type":  "string"
+                                          },
+                       "galleryCtaLabel":  {
+                                               "type":  "string"
+                                           },
+                       "galleryMainImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "galleryTopLeftImage":  {
+                                                   "type":  "media",
+                                                   "multiple":  false,
+                                                   "required":  false,
+                                                   "allowedTypes":  [
+                                                                        "images"
+                                                                    ]
+                                               },
+                       "galleryTopRightImage":  {
+                                                    "type":  "media",
+                                                    "multiple":  false,
+                                                    "required":  false,
+                                                    "allowedTypes":  [
+                                                                         "images"
+                                                                     ]
+                                                },
+                       "galleryBottomWideImage":  {
+                                                      "type":  "media",
+                                                      "multiple":  false,
+                                                      "required":  false,
+                                                      "allowedTypes":  [
+                                                                           "images"
+                                                                       ]
+                                                  },
+                       "locationEyebrow":  {
+                                               "type":  "string"
+                                           },
+                       "locationHeading":  {
+                                               "type":  "string"
+                                           },
+                       "locationMapImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "locationLatitude":  {
+                                                "type":  "float"
+                                            },
+                       "locationLongitude":  {
+                                                 "type":  "float"
+                                             },
+                       "locationMarkerLabel":  {
+                                                   "type":  "string"
+                                               },
+                       "locationCityLabel":  {
+                                                 "type":  "string"
+                                             },
+                       "locationParkLabel":  {
+                                                 "type":  "string"
+                                             },
+                       "locationRoadLabel1":  {
+                                                  "type":  "string"
+                                              },
+                       "locationRoadLabel2":  {
+                                                  "type":  "string"
+                                              },
+                       "locationScaleLabel":  {
+                                                  "type":  "string"
+                                              },
+                       "locationRows":  {
+                                            "type":  "component",
+                                            "repeatable":  true,
+                                            "component":  "property.location-row"
+                                        },
+                       "destinationEyebrow":  {
+                                                  "type":  "string"
+                                              },
+                       "destinationHeading":  {
+                                                  "type":  "string"
+                                              },
+                       "destinationDescription":  {
+                                                      "type":  "text"
+                                                  },
+                       "destinationConnectedLabel":  {
+                                                         "type":  "string"
+                                                     },
+                       "destinationConnectedPlaces":  {
+                                                          "type":  "string"
+                                                      },
+                       "destinationImage":  {
+                                                "type":  "media",
+                                                "multiple":  false,
+                                                "required":  false,
+                                                "allowedTypes":  [
+                                                                     "images"
+                                                                 ]
+                                            },
+                       "faqEyebrow":  {
+                                          "type":  "string"
+                                      },
+                       "faqHeading":  {
+                                          "type":  "string"
+                                      },
+                       "faqItems":  {
+                                        "type":  "component",
+                                        "repeatable":  true,
+                                        "component":  "shared.faq-item"
+                                    },
+                       "ctaBanner":  {
+                                         "type":  "component",
+                                         "repeatable":  false,
+                                         "component":  "shared.cta-banner"
+                                     },
+                       "heroHeadingTag":  {
+                                              "type":  "enumeration",
+                                              "enum":  [
+                                                           "default",
+                                                           "h1",
+                                                           "h2",
+                                                           "h3",
+                                                           "h4",
+                                                           "h5",
+                                                           "h6",
+                                                           "p"
+                                                       ],
+                                              "default":  "default"
+                                          },
+                       "introHeadingTag":  {
+                                               "type":  "enumeration",
+                                               "enum":  [
+                                                            "default",
+                                                            "h1",
+                                                            "h2",
+                                                            "h3",
+                                                            "h4",
+                                                            "h5",
+                                                            "h6",
+                                                            "p"
+                                                        ],
+                                               "default":  "default"
+                                           },
+                       "roomsHeadingTag":  {
+                                               "type":  "enumeration",
+                                               "enum":  [
+                                                            "default",
+                                                            "h1",
+                                                            "h2",
+                                                            "h3",
+                                                            "h4",
+                                                            "h5",
+                                                            "h6",
+                                                            "p"
+                                                        ],
+                                               "default":  "default"
+                                           },
+                       "offersHeadingTag":  {
+                                                "type":  "enumeration",
+                                                "enum":  [
+                                                             "default",
+                                                             "h1",
+                                                             "h2",
+                                                             "h3",
+                                                             "h4",
+                                                             "h5",
+                                                             "h6",
+                                                             "p"
+                                                         ],
+                                                "default":  "default"
+                                            },
+                       "experiencesHeadingTag":  {
+                                                     "type":  "enumeration",
+                                                     "enum":  [
+                                                                  "default",
+                                                                  "h1",
+                                                                  "h2",
+                                                                  "h3",
+                                                                  "h4",
+                                                                  "h5",
+                                                                  "h6",
+                                                                  "p"
+                                                              ],
+                                                     "default":  "default"
+                                                 },
+                       "galleryHeadingTag":  {
+                                                 "type":  "enumeration",
+                                                 "enum":  [
+                                                              "default",
+                                                              "h1",
+                                                              "h2",
+                                                              "h3",
+                                                              "h4",
+                                                              "h5",
+                                                              "h6",
+                                                              "p"
+                                                          ],
+                                                 "default":  "default"
+                                             },
+                       "locationHeadingTag":  {
+                                                  "type":  "enumeration",
+                                                  "enum":  [
+                                                               "default",
+                                                               "h1",
+                                                               "h2",
+                                                               "h3",
+                                                               "h4",
+                                                               "h5",
+                                                               "h6",
+                                                               "p"
+                                                           ],
+                                                  "default":  "default"
+                                              },
+                       "destinationHeadingTag":  {
+                                                     "type":  "enumeration",
+                                                     "enum":  [
+                                                                  "default",
+                                                                  "h1",
+                                                                  "h2",
+                                                                  "h3",
+                                                                  "h4",
+                                                                  "h5",
+                                                                  "h6",
+                                                                  "p"
+                                                              ],
+                                                     "default":  "default"
+                                                 },
+                       "faqHeadingTag":  {
+                                             "type":  "enumeration",
+                                             "enum":  [
+                                                          "default",
+                                                          "h1",
+                                                          "h2",
+                                                          "h3",
+                                                          "h4",
+                                                          "h5",
+                                                          "h6",
+                                                          "p"
+                                                      ],
+                                             "default":  "default"
+                                         },
+                       "breadcrumbLabel":  {
+                                               "type":  "string"
+                                           }
+                   }
 }
