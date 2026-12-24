@@ -112,6 +112,56 @@ function injectSectionHeaders() {
   }
 }
 
+function enhanceDynamicBookingOptions() {
+  const textareas = document.querySelectorAll<HTMLTextAreaElement>(
+    'textarea[name*="bookingFields"][name$=".options"]'
+  );
+
+  textareas.forEach((textarea) => {
+    const match = textarea.name.match(/^(bookingFields\.\d+)\.options$/);
+    if (!match) return;
+    const prefix = match[1];
+    const fieldIdName = `${prefix}.fieldId`;
+
+    // Find the matching fieldId control inside the same accordion item
+    const itemRoot =
+      textarea.closest('[data-strapi-accordion]') ||
+      textarea.closest('li') ||
+      textarea.parentElement?.parentElement?.parentElement?.parentElement;
+
+    const fieldIdEl =
+      document.querySelector<HTMLElement>(`[name="${fieldIdName}"]`) ||
+      itemRoot?.querySelector<HTMLElement>(`[id*="${prefix}"][id*="fieldId"]`);
+
+    const fieldIdValue = (
+      (fieldIdEl as HTMLInputElement | null)?.value ||
+      fieldIdEl?.textContent ||
+      ""
+    )
+      .trim()
+      .toLowerCase();
+
+    const isDynamicProperty = fieldIdValue === "property";
+    const noticeId = `miros-dynamic-options-${prefix.replace(/[^a-z0-9]/gi, "-")}`;
+    const existingNotice = document.getElementById(noticeId);
+
+    if (isDynamicProperty) {
+      textarea.style.display = "none";
+      if (!existingNotice && textarea.parentElement) {
+        const notice = document.createElement("div");
+        notice.id = noticeId;
+        notice.setAttribute("data-miros-dynamic-notice", "true");
+        notice.textContent =
+          "Options are dynamically fetched from the Property collection.";
+        textarea.parentElement.insertBefore(notice, textarea);
+      }
+    } else {
+      textarea.style.display = "";
+      if (existingNotice) existingNotice.remove();
+    }
+  });
+}
+
 export default {
   config: {
     locales: [],
@@ -151,6 +201,17 @@ export default {
           text-transform: uppercase;
           border-radius: 4px;
         }
+
+        [data-miros-dynamic-notice="true"] {
+          width: 100%;
+          padding: 10px 14px;
+          border-left: 3px solid #7b79ff;
+          background: rgba(123, 121, 255, 0.08);
+          color: #c7d2fe;
+          font-size: 1.3rem;
+          line-height: 1.4;
+          border-radius: 4px;
+        }
       `;
       document.head.appendChild(style);
     }
@@ -162,6 +223,7 @@ export default {
       window.requestAnimationFrame(() => {
         scheduled = false;
         injectSectionHeaders();
+        enhanceDynamicBookingOptions();
       });
     };
 
