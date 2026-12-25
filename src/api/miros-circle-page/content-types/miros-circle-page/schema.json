@@ -242,6 +242,11 @@
                        "faqHeading":  {
                                           "type":  "string"
                                       },
+                       "faqInitialVisibleCount":  {
+                                                      "type":  "integer",
+                                                      "default":  5,
+                                                      "min":  1
+                                                  },
                        "faqItems":  {
                                         "type":  "component",
                                         "repeatable":  true,

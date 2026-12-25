@@ -46,7 +46,9 @@ function formatMedia(
       height: fallback.height ?? 800,
     };
   }
-  const src = media.url.startsWith("http") ? media.url : `${baseUrl}${media.url}`;
+  const src = media.url.startsWith("http")
+    ? media.url
+    : `${baseUrl}${media.url}`;
   return {
     src,
     alt: media.alternativeText ?? fallback.alt ?? "",
@@ -55,7 +57,11 @@ function formatMedia(
   };
 }
 
-function formatSeo(seo: any, baseUrl: string, fallbackSiteName = "MIROS Hospitality") {
+function formatSeo(
+  seo: any,
+  baseUrl: string,
+  fallbackSiteName = "MIROS Hospitality"
+) {
   const ogMedia = seo?.ogImage;
   const ogImage = ogMedia?.url
     ? ogMedia.url.startsWith("http")
@@ -80,7 +86,9 @@ function formatBookingFields(fields: any[] = []) {
     placeholder: f.placeholder,
     ...(f.defaultValue ? { defaultValue: f.defaultValue } : {}),
     ...(f.options ? { options: splitCommaList(f.options) } : {}),
-    ...(typeof f.showChevron === "boolean" ? { showChevron: f.showChevron } : {}),
+    ...(typeof f.showChevron === "boolean"
+      ? { showChevron: f.showChevron }
+      : {}),
   }));
 }
 
@@ -92,7 +100,11 @@ function formatPropertyCard(card: any, baseUrl: string) {
     description: card.description,
     href: card.href,
     ctaLabel: card.ctaLabel || "Explore Stay",
-    image: formatMedia(card.image, baseUrl, { alt: card.title, width: 1376, height: 768 }),
+    image: formatMedia(card.image, baseUrl, {
+      alt: card.title,
+      width: 1376,
+      height: 768,
+    }),
   };
 }
 
@@ -106,7 +118,11 @@ function formatOfferHighlightCard(card: any, baseUrl: string) {
     href: card.href,
     ...(card.inclusionsLine ? { inclusionsLine: card.inclusionsLine } : {}),
     ...(card.termsLine ? { termsLine: card.termsLine } : {}),
-    image: formatMedia(card.image, baseUrl, { alt: card.title, width: 1376, height: 768 }),
+    image: formatMedia(card.image, baseUrl, {
+      alt: card.title,
+      width: 1376,
+      height: 768,
+    }),
   };
 }
 
@@ -117,8 +133,12 @@ function formatCtaBanner(banner: any, baseUrl: string) {
     headingLines: splitLinesKeepTrailingSpace(banner?.headingLines),
     ctaLabel: banner?.ctaLabel || "Book a Stay",
     ctaHref: banner?.ctaHref || "/#booking-search",
-    ...(banner?.secondaryCtaLabel ? { secondaryCtaLabel: banner.secondaryCtaLabel } : {}),
-    ...(banner?.secondaryCtaHref ? { secondaryCtaHref: banner.secondaryCtaHref } : {}),
+    ...(banner?.secondaryCtaLabel
+      ? { secondaryCtaLabel: banner.secondaryCtaLabel }
+      : {}),
+    ...(banner?.secondaryCtaHref
+      ? { secondaryCtaHref: banner.secondaryCtaHref }
+      : {}),
     backgroundImage: formatMedia(banner?.backgroundImage, baseUrl, {
       alt: "MIROS Hospitality",
       width: 1584,
@@ -165,7 +185,11 @@ function formatOfferDetailed(offer: any, baseUrl: string) {
       location: h.location,
     })),
     terms: splitLines(offer.terms),
-    image: formatMedia(offer.image, baseUrl, { alt: offer.title, width: 1264, height: 848 }),
+    image: formatMedia(offer.image, baseUrl, {
+      alt: offer.title,
+      width: 1264,
+      height: 848,
+    }),
   };
 }
 
@@ -194,7 +218,11 @@ function formatBlogPost(post: any, baseUrl: string, defaultAvatar: any) {
     publishedAt: post.publishedAtDate,
     popularityScore: Number(post.popularityScore || 0),
     ctaLabel: post.ctaLabel || "Read Story",
-    image: formatMedia(post.image, baseUrl, { alt: post.title, width: 1200, height: 896 }),
+    image: formatMedia(post.image, baseUrl, {
+      alt: post.title,
+      width: 1200,
+      height: 896,
+    }),
     introParagraphs: splitParagraphs(post.introParagraphs),
     sectionHeading: post.sectionHeading || "",
     sectionImage: formatMedia(post.sectionImage, baseUrl, {
@@ -207,7 +235,10 @@ function formatBlogPost(post: any, baseUrl: string, defaultAvatar: any) {
     breadcrumbs: [
       { label: "Home", href: "/" },
       { label: "Journal", href: "/journal" },
-      { label: post.breadcrumbLabel?.trim() || post.title, href: `/journal/${post.slug}` },
+      {
+        label: post.breadcrumbLabel?.trim() || post.title,
+        href: `/journal/${post.slug}`,
+      },
     ],
   };
 }
@@ -218,7 +249,10 @@ function formatProperty(prop: any, baseUrl: string) {
     seo: formatSeo(prop.seo, baseUrl),
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: prop.breadcrumbLabel?.trim() || prop.propertyName, href: `/properties/${prop.slug}` },
+      {
+        label: prop.breadcrumbLabel?.trim() || prop.propertyName,
+        href: `/properties/${prop.slug}`,
+      },
     ],
     hero: {
       headingTag: prop.heroHeadingTag || "h1",
@@ -277,7 +311,11 @@ function formatProperty(prop: any, baseUrl: string) {
         modalCtaUrl: r.modalCtaUrl || "",
         ctaLabel: r.ctaLabel || "Book Room",
         description: r.description,
-        image: formatMedia(r.image, baseUrl, { alt: r.name, width: 1152, height: 928 }),
+        image: formatMedia(r.image, baseUrl, {
+          alt: r.name,
+          width: 1152,
+          height: 928,
+        }),
         galleryImages: (r.galleryImages || []).map((img: any) =>
           formatMedia(img, baseUrl, { alt: r.name, width: 1152, height: 928 })
         ),
@@ -294,7 +332,9 @@ function formatProperty(prop: any, baseUrl: string) {
       description: prop.offersDescription || "",
       ctaLabel: prop.offersCtaLabel || "View all offers",
       ctaHref: prop.offersCtaHref || "/offers",
-      cards: (prop.offersCards || []).map((c: any) => formatOfferHighlightCard(c, baseUrl)),
+      cards: (prop.offersCards || []).map((c: any) =>
+        formatOfferHighlightCard(c, baseUrl)
+      ),
     },
     experiencesSection: {
       eyebrow: prop.experiencesEyebrow || "",
@@ -307,9 +347,15 @@ function formatProperty(prop: any, baseUrl: string) {
         eyebrow: c.eyebrow,
         title: c.title,
         description: c.description,
-        image: formatMedia(c.image, baseUrl, { alt: c.title, width: 1152, height: 928 }),
+        image: formatMedia(c.image, baseUrl, {
+          alt: c.title,
+          width: 1152,
+          height: 928,
+        }),
       })),
-      ...(prop.moreExperiencesHeading ? { moreExperiencesHeading: prop.moreExperiencesHeading } : {}),
+      ...(prop.moreExperiencesHeading
+        ? { moreExperiencesHeading: prop.moreExperiencesHeading }
+        : {}),
       ...(prop.moreExperiences?.length
         ? {
             moreExperiences: prop.moreExperiences.map((m: any) => ({
@@ -318,7 +364,9 @@ function formatProperty(prop: any, baseUrl: string) {
             })),
           }
         : {}),
-      ...(prop.experiencesNote ? { experiencesNote: prop.experiencesNote } : {}),
+      ...(prop.experiencesNote
+        ? { experiencesNote: prop.experiencesNote }
+        : {}),
     },
     gallerySection: {
       eyebrow: prop.galleryEyebrow || "",
@@ -326,9 +374,18 @@ function formatProperty(prop: any, baseUrl: string) {
       heading: prop.galleryHeading || "",
       ctaLabel: prop.galleryCtaLabel || "View gallery",
       images: {
-        main: formatMedia(prop.galleryMainImage, baseUrl, { width: 1024, height: 1024 }),
-        topLeft: formatMedia(prop.galleryTopLeftImage, baseUrl, { width: 1024, height: 1024 }),
-        topRight: formatMedia(prop.galleryTopRightImage, baseUrl, { width: 1024, height: 1024 }),
+        main: formatMedia(prop.galleryMainImage, baseUrl, {
+          width: 1024,
+          height: 1024,
+        }),
+        topLeft: formatMedia(prop.galleryTopLeftImage, baseUrl, {
+          width: 1024,
+          height: 1024,
+        }),
+        topRight: formatMedia(prop.galleryTopRightImage, baseUrl, {
+          width: 1024,
+          height: 1024,
+        }),
         bottomWide: formatMedia(prop.galleryBottomWideImage, baseUrl, {
           width: 1584,
           height: 672,
@@ -339,13 +396,19 @@ function formatProperty(prop: any, baseUrl: string) {
       eyebrow: prop.locationEyebrow || "",
       headingTag: prop.locationHeadingTag || "h2",
       heading: prop.locationHeading || "",
-      mapImage: formatMedia(prop.locationMapImage, baseUrl, { width: 1200, height: 896 }),
+      mapImage: formatMedia(prop.locationMapImage, baseUrl, {
+        width: 1200,
+        height: 896,
+      }),
       latitude: prop.locationLatitude ?? null,
       longitude: prop.locationLongitude ?? null,
       markerLabel: prop.locationMarkerLabel || prop.propertyName,
       cityLabel: prop.locationCityLabel || "",
       parkLabel: prop.locationParkLabel || "",
-      roadLabels: [prop.locationRoadLabel1 || "", prop.locationRoadLabel2 || ""],
+      roadLabels: [
+        prop.locationRoadLabel1 || "",
+        prop.locationRoadLabel2 || "",
+      ],
       scaleLabel: prop.locationScaleLabel || "500 m",
       rows: (prop.locationRows || []).map((row: any) => ({
         category: row.category,
@@ -359,12 +422,19 @@ function formatProperty(prop: any, baseUrl: string) {
       description: prop.destinationDescription || "",
       connectedLabel: prop.destinationConnectedLabel || "",
       connectedPlaces: prop.destinationConnectedPlaces || "",
-      image: formatMedia(prop.destinationImage, baseUrl, { width: 1398, height: 1844 }),
+      image: formatMedia(prop.destinationImage, baseUrl, {
+        width: 1398,
+        height: 1844,
+      }),
     },
     faqSection: {
       eyebrow: prop.faqEyebrow || "",
       headingTag: prop.faqHeadingTag || "h2",
       heading: prop.faqHeading || "",
+      initialVisibleCount:
+        typeof prop.faqInitialVisibleCount === "number" && prop.faqInitialVisibleCount > 0
+          ? prop.faqInitialVisibleCount
+          : 5,
       items: (prop.faqItems || []).map((f: any) => ({
         id: f.slugId || String(f.id),
         question: f.question,
@@ -403,17 +473,19 @@ export default () => ({
   },
 
   async getSiteContent(baseUrl: string) {
-    const doc: any = await strapi.documents("api::site-setting.site-setting").findFirst({
-      populate: {
-        headerLogo: true,
-        headerNavItems: { populate: { dropdownItems: true } },
-        headerCta: true,
-        footerLogo: true,
-        footerColumns: { populate: { links: true } },
-        cookiePopup: true,
-        seo: { populate: { ogImage: true } },
-      },
-    });
+    const doc: any = await strapi
+      .documents("api::site-setting.site-setting")
+      .findFirst({
+        populate: {
+          headerLogo: true,
+          headerNavItems: { populate: { dropdownItems: true } },
+          headerCta: true,
+          footerLogo: true,
+          footerColumns: { populate: { links: true } },
+          cookiePopup: true,
+          seo: { populate: { ogImage: true } },
+        },
+      });
     if (!doc) return null;
 
     return {
@@ -469,44 +541,56 @@ export default () => ({
         description: doc.cookiePopup?.description || "",
         denyLabel: doc.cookiePopup?.denyLabel || "Deny",
         acceptLabel: doc.cookiePopup?.acceptLabel || "Accept All",
-        closeAriaLabel: doc.cookiePopup?.closeAriaLabel || "Close cookie policy notice",
+        closeAriaLabel:
+          doc.cookiePopup?.closeAriaLabel || "Close cookie policy notice",
       },
       seo: formatSeo(doc.seo, baseUrl),
     };
   },
 
   async getHomeContent(baseUrl: string) {
-    const doc: any = await strapi.documents("api::home-page.home-page").findFirst({
-      populate: {
-        seo: { populate: { ogImage: true } },
-        heroOverlayImage: true,
-        bookingFields: true,
-        destinationsProperties: { populate: { image: true } },
-        stayCircleVector: true,
-        stayPillars: { populate: { image: true } },
-        servicesCards: { populate: { image: true } },
-        experiencesCards: { populate: { image: true } },
-        reelsCards: { populate: { image: true } },
-        offersCards: { populate: { image: true } },
-        testimonials: true,
-        pressTickerItems: { populate: { image: true } },
-        ctaBanner: { populate: { backgroundImage: true } },
-      },
-    });
+    const doc: any = await strapi
+      .documents("api::home-page.home-page")
+      .findFirst({
+        populate: {
+          seo: { populate: { ogImage: true } },
+          heroOverlayImage: true,
+          bookingFields: true,
+          destinationsProperties: { populate: { image: true } },
+          stayCircleVector: true,
+          stayPillars: { populate: { image: true } },
+          servicesCards: { populate: { image: true } },
+          experiencesCards: { populate: { image: true } },
+          reelsCards: { populate: { image: true } },
+          offersCards: { populate: { image: true } },
+          testimonials: true,
+          pressTickerItems: { populate: { image: true } },
+          ctaBanner: { populate: { backgroundImage: true } },
+        },
+      });
     if (!doc) return null;
 
-    const allProperties: any[] = await strapi.documents("api::property.property").findMany({
-      filters: { publishStatus: { $ne: "draft" } } as any,
-      sort: { sortOrder: "asc" },
-      fields: ["slug", "propertyName", "city", "locationLabel", "introDescription"],
-      populate: { primaryImage: true },
-    });
+    const allProperties: any[] = await strapi
+      .documents("api::property.property")
+      .findMany({
+        filters: { publishStatus: { $ne: "draft" } } as any,
+        sort: { sortOrder: "asc" },
+        fields: [
+          "slug",
+          "propertyName",
+          "city",
+          "locationLabel",
+          "introDescription",
+        ],
+        populate: { primaryImage: true },
+      });
 
     const propertiesByDestination: Record<string, string[]> = {};
     const propertySlugMap: Record<string, string> = {};
     for (const prop of allProperties) {
       const city = typeof prop.city === "string" ? prop.city.trim() : "";
-      const name = typeof prop.propertyName === "string" ? prop.propertyName.trim() : "";
+      const name =
+        typeof prop.propertyName === "string" ? prop.propertyName.trim() : "";
       const slug = typeof prop.slug === "string" ? prop.slug.trim() : "";
       if (name && slug && !propertySlugMap[name]) {
         propertySlugMap[name] = slug;
@@ -520,25 +604,27 @@ export default () => ({
       }
     }
 
-    const bookingFields = formatBookingFields(doc.bookingFields).map((field) => {
-      if (field.id === "destination") {
-        const merged = [...(field.options || [])];
-        for (const city of Object.keys(propertiesByDestination)) {
-          if (!merged.includes(city)) merged.push(city);
-        }
-        return { ...field, options: merged };
-      }
-      if (field.id === "property") {
-        const merged = [...(field.options || [])];
-        for (const list of Object.values(propertiesByDestination)) {
-          for (const name of list) {
-            if (!merged.includes(name)) merged.push(name);
+    const bookingFields = formatBookingFields(doc.bookingFields).map(
+      (field) => {
+        if (field.id === "destination") {
+          const merged = [...(field.options || [])];
+          for (const city of Object.keys(propertiesByDestination)) {
+            if (!merged.includes(city)) merged.push(city);
           }
+          return { ...field, options: merged };
         }
-        return { ...field, options: merged };
+        if (field.id === "property") {
+          const merged = [...(field.options || [])];
+          for (const list of Object.values(propertiesByDestination)) {
+            for (const name of list) {
+              if (!merged.includes(name)) merged.push(name);
+            }
+          }
+          return { ...field, options: merged };
+        }
+        return field;
       }
-      return field;
-    });
+    );
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
@@ -613,7 +699,11 @@ export default () => ({
           id: p.slugId,
           title: p.title,
           description: p.description,
-          image: formatMedia(p.image, baseUrl, { alt: p.title, width: 1376, height: 768 }),
+          image: formatMedia(p.image, baseUrl, {
+            alt: p.title,
+            width: 1376,
+            height: 768,
+          }),
         })),
       },
       services: {
@@ -624,7 +714,11 @@ export default () => ({
           id: c.slugId,
           numeral: c.numeral,
           title: c.title,
-          image: formatMedia(c.image, baseUrl, { alt: c.title, width: 896, height: 1200 }),
+          image: formatMedia(c.image, baseUrl, {
+            alt: c.title,
+            width: 896,
+            height: 1200,
+          }),
         })),
       },
       experiences: {
@@ -639,7 +733,11 @@ export default () => ({
           titleLines: splitLines(c.titleLines),
           ...(c.description ? { description: c.description } : {}),
           href: c.href,
-          image: formatMedia(c.image, baseUrl, { alt: c.tag, width: 1024, height: 1024 }),
+          image: formatMedia(c.image, baseUrl, {
+            alt: c.tag,
+            width: 1024,
+            height: 1024,
+          }),
         })),
       },
       reels: {
@@ -651,7 +749,11 @@ export default () => ({
           title: r.title,
           viewsLabel: r.viewsLabel,
           href: r.href,
-          image: formatMedia(r.image, baseUrl, { alt: r.title, width: 928, height: 1152 }),
+          image: formatMedia(r.image, baseUrl, {
+            alt: r.title,
+            width: 928,
+            height: 1152,
+          }),
         })),
       },
       offers: {
@@ -659,7 +761,9 @@ export default () => ({
         headingTag: doc.offersHeadingTag || "h2",
         headingLines: splitLines(doc.offersHeadingLines),
         description: doc.offersDescription || "",
-        cards: (doc.offersCards || []).map((c: any) => formatOfferHighlightCard(c, baseUrl)),
+        cards: (doc.offersCards || []).map((c: any) =>
+          formatOfferHighlightCard(c, baseUrl)
+        ),
       },
       testimonials: {
         items: (doc.testimonials || []).map((t: any) => ({
@@ -688,26 +792,31 @@ export default () => ({
   },
 
   async getOurStoryContent(baseUrl: string) {
-    const doc: any = await strapi.documents("api::our-story-page.our-story-page").findFirst({
-      populate: {
-        seo: { populate: { ogImage: true } },
-        hero: { populate: { backgroundImage: true, overlayImage: true } },
-        originImage: true,
-        promiseItems: { populate: { openImage: true, closedImage: true } },
-        founders: { populate: { portrait: true } },
-        islandsCards: { populate: { image: true } },
-        propertyIntroCollageDesktop: true,
-        propertyIntroCollageMobile: true,
-        ctaBanner: { populate: { backgroundImage: true } },
-      },
-    });
+    const doc: any = await strapi
+      .documents("api::our-story-page.our-story-page")
+      .findFirst({
+        populate: {
+          seo: { populate: { ogImage: true } },
+          hero: { populate: { backgroundImage: true, overlayImage: true } },
+          originImage: true,
+          promiseItems: { populate: { openImage: true, closedImage: true } },
+          founders: { populate: { portrait: true } },
+          islandsCards: { populate: { image: true } },
+          propertyIntroCollageDesktop: true,
+          propertyIntroCollageMobile: true,
+          ctaBanner: { populate: { backgroundImage: true } },
+        },
+      });
     if (!doc) return null;
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
       breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: doc.breadcrumbLabel?.trim() || "Our Story", href: "/our-story" },
+        {
+          label: doc.breadcrumbLabel?.trim() || "Our Story",
+          href: "/our-story",
+        },
       ],
       hero: formatPageHero(doc.hero, baseUrl),
       ...(doc.beginningEyebrow || doc.beginningDescription
@@ -726,7 +835,10 @@ export default () => ({
         headline: doc.originHeadline || "",
         statement: doc.originStatement || "",
         body: doc.originBody || "",
-        image: formatMedia(doc.originImage, baseUrl, { width: 1376, height: 768 }),
+        image: formatMedia(doc.originImage, baseUrl, {
+          width: 1376,
+          height: 768,
+        }),
       },
       promise: {
         eyebrow: doc.promiseEyebrow || "",
@@ -734,13 +846,21 @@ export default () => ({
         headingLines: splitLines(doc.promiseHeadingLines),
         mobileHeading: doc.promiseMobileHeading || "",
         ...(doc.promiseSubtitle ? { subtitle: doc.promiseSubtitle } : {}),
-        ...(doc.promiseClosingLine ? { closingLine: doc.promiseClosingLine } : {}),
+        ...(doc.promiseClosingLine
+          ? { closingLine: doc.promiseClosingLine }
+          : {}),
         items: (doc.promiseItems || []).map((p: any) => ({
           id: p.slugId,
           numeral: p.numeral,
           title: p.title,
-          openImage: formatMedia(p.openImage, baseUrl, { width: 1584, height: 672 }),
-          closedImage: formatMedia(p.closedImage, baseUrl, { width: 1024, height: 1024 }),
+          openImage: formatMedia(p.openImage, baseUrl, {
+            width: 1584,
+            height: 672,
+          }),
+          closedImage: formatMedia(p.closedImage, baseUrl, {
+            width: 1024,
+            height: 1024,
+          }),
         })),
       },
       founders: {
@@ -752,7 +872,11 @@ export default () => ({
           name: f.name,
           bio: f.bio,
           quote: f.quote,
-          portrait: formatMedia(f.portrait, baseUrl, { alt: f.name, width: 1600, height: 1265 }),
+          portrait: formatMedia(f.portrait, baseUrl, {
+            alt: f.name,
+            width: 1600,
+            height: 1265,
+          }),
           layout: f.layout,
         })),
       },
@@ -760,7 +884,9 @@ export default () => ({
         eyebrow: doc.islandsEyebrow || "",
         headingTag: doc.islandsHeadingTag || "h2",
         heading: doc.islandsHeading || "",
-        cards: (doc.islandsCards || []).map((c: any) => formatPropertyCard(c, baseUrl)),
+        cards: (doc.islandsCards || []).map((c: any) =>
+          formatPropertyCard(c, baseUrl)
+        ),
       },
       propertyIntro: {
         eyebrow: doc.propertyIntroEyebrow || "",
@@ -782,21 +908,26 @@ export default () => ({
   },
 
   async getContactUsContent(baseUrl: string) {
-    const doc: any = await strapi.documents("api::contact-us-page.contact-us-page").findFirst({
-      populate: {
-        seo: { populate: { ogImage: true } },
-        hero: { populate: { backgroundImage: true, overlayImage: true } },
-        formFields: true,
-        sidebarTabs: { populate: { channels: true } },
-      },
-    });
+    const doc: any = await strapi
+      .documents("api::contact-us-page.contact-us-page")
+      .findFirst({
+        populate: {
+          seo: { populate: { ogImage: true } },
+          hero: { populate: { backgroundImage: true, overlayImage: true } },
+          formFields: true,
+          sidebarTabs: { populate: { channels: true } },
+        },
+      });
     if (!doc) return null;
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
       breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: doc.breadcrumbLabel?.trim() || "Contact Us", href: "/contact-us" },
+        {
+          label: doc.breadcrumbLabel?.trim() || "Contact Us",
+          href: "/contact-us",
+        },
       ],
       hero: formatPageHero(doc.hero, baseUrl),
       form: {
@@ -859,12 +990,16 @@ export default () => ({
       seo: formatSeo(page.seo, baseUrl),
       breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: page.breadcrumbLabel?.trim() || "Press & Media", href: "/press-media" },
+        {
+          label: page.breadcrumbLabel?.trim() || "Press & Media",
+          href: "/press-media",
+        },
       ],
       hero: formatPageHero(page.hero, baseUrl),
       tabs: splitCommaList(page.tabs),
       searchPlaceholderDesktop: page.searchPlaceholderDesktop || "Search",
-      searchPlaceholderMobile: page.searchPlaceholderMobile || "Search by title",
+      searchPlaceholderMobile:
+        page.searchPlaceholderMobile || "Search by title",
       articles: articles.map((a) => ({
         id: a.slugId,
         category: a.category,
@@ -874,7 +1009,11 @@ export default () => ({
         excerpt: a.excerpt,
         fullStory: splitParagraphs(a.fullStory),
         ctaLabel: a.ctaLabel || "Read Story",
-        image: formatMedia(a.image, baseUrl, { alt: a.title, width: 1024, height: 575 }),
+        image: formatMedia(a.image, baseUrl, {
+          alt: a.title,
+          width: 1024,
+          height: 575,
+        }),
       })),
       contactCard: {
         eyebrow: page.contactCardEyebrow || "",
@@ -890,12 +1029,14 @@ export default () => ({
   },
 
   async getLegalPageContent(slug: string, baseUrl: string) {
-    const doc: any = await strapi.documents("api::legal-page.legal-page").findFirst({
-      filters: { slug: slug as any },
-      populate: {
-        seo: { populate: { ogImage: true } },
-      },
-    });
+    const doc: any = await strapi
+      .documents("api::legal-page.legal-page")
+      .findFirst({
+        filters: { slug: slug as any },
+        populate: {
+          seo: { populate: { ogImage: true } },
+        },
+      });
     if (!doc) return null;
 
     return {
@@ -903,7 +1044,10 @@ export default () => ({
       seo: formatSeo(doc.seo, baseUrl),
       breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: doc.breadcrumbLabel?.trim() || doc.title, href: `/${doc.slug}` },
+        {
+          label: doc.breadcrumbLabel?.trim() || doc.title,
+          href: `/${doc.slug}`,
+        },
       ],
       headingTag: doc.headingTag || "h1",
       title: doc.title,
@@ -936,11 +1080,18 @@ export default () => ({
 
     if (!page) return null;
 
-    const formattedPosts = posts.map((p) => formatBlogPost(p, baseUrl, defaultAvatar));
+    const formattedPosts = posts.map((p) =>
+      formatBlogPost(p, baseUrl, defaultAvatar)
+    );
     const featured =
-      formattedPosts.find((_, idx) => posts[idx].placement === "featured") || formattedPosts[0];
-    const listing = formattedPosts.filter((_, idx) => posts[idx].placement === "listing");
-    const related = formattedPosts.filter((_, idx) => posts[idx].placement === "related");
+      formattedPosts.find((_, idx) => posts[idx].placement === "featured") ||
+      formattedPosts[0];
+    const listing = formattedPosts.filter(
+      (_, idx) => posts[idx].placement === "listing"
+    );
+    const related = formattedPosts.filter(
+      (_, idx) => posts[idx].placement === "related"
+    );
 
     return {
       seo: formatSeo(page.seo, baseUrl),
@@ -970,81 +1121,87 @@ export default () => ({
         commentPlaceholder: page.commentFormCommentPlaceholder || "Comment",
         submitLabel: page.commentFormSubmitLabel || "Submit",
         resetLabel: page.commentFormResetLabel || "Clear",
-        successMessage: page.commentFormSuccessMessage || "Thank you for sharing your thoughts.",
+        successMessage:
+          page.commentFormSuccessMessage ||
+          "Thank you for sharing your thoughts.",
       },
       ctaBanner: formatCtaBanner(page.ctaBanner, baseUrl),
     };
   },
 
   async getAllProperties(baseUrl: string) {
-    const props: any[] = await strapi.documents("api::property.property").findMany({
-      filters: { publishStatus: { $ne: "draft" } } as any,
-      sort: { sortOrder: "asc" },
-      populate: {
-        seo: { populate: { ogImage: true } },
-        primaryImage: true,
-        overlayImage: true,
-        bookingFields: true,
-        sectionTabs: true,
-        introDesktopImage: true,
-        introMobileImage: true,
-        rooms: {
-          populate: {
-            image: true,
-            galleryImages: true,
-            amenities: true,
+    const props: any[] = await strapi
+      .documents("api::property.property")
+      .findMany({
+        filters: { publishStatus: { $ne: "draft" } } as any,
+        sort: { sortOrder: "asc" },
+        populate: {
+          seo: { populate: { ogImage: true } },
+          primaryImage: true,
+          overlayImage: true,
+          bookingFields: true,
+          sectionTabs: true,
+          introDesktopImage: true,
+          introMobileImage: true,
+          rooms: {
+            populate: {
+              image: true,
+              galleryImages: true,
+              amenities: true,
+            },
           },
+          offersCards: { populate: { image: true } },
+          experiencesCards: { populate: { image: true } },
+          moreExperiences: true,
+          galleryMainImage: true,
+          galleryTopLeftImage: true,
+          galleryTopRightImage: true,
+          galleryBottomWideImage: true,
+          locationMapImage: true,
+          locationRows: true,
+          destinationImage: true,
+          faqItems: true,
+          ctaBanner: { populate: { backgroundImage: true } },
         },
-        offersCards: { populate: { image: true } },
-        experiencesCards: { populate: { image: true } },
-        moreExperiences: true,
-        galleryMainImage: true,
-        galleryTopLeftImage: true,
-        galleryTopRightImage: true,
-        galleryBottomWideImage: true,
-        locationMapImage: true,
-        locationRows: true,
-        destinationImage: true,
-        faqItems: true,
-        ctaBanner: { populate: { backgroundImage: true } },
-      },
-    });
+      });
 
     return props.map((prop) => formatProperty(prop, baseUrl));
   },
 
   async getPropertyBySlug(slug: string, baseUrl: string) {
-    const prop: any = await strapi.documents("api::property.property").findFirst({
-      filters: { slug, publishStatus: { $ne: "draft" } },
-      populate: {
-        seo: { populate: { ogImage: true } },
-        primaryImage: true,
-        overlayImage: true,
-        bookingFields: true,
-        sectionTabs: true,
-        introDesktopImage: true,
-        introMobileImage: true,
-        rooms: {
-          populate: {
-            image: true,
-            galleryImages: true,
-            amenities: true,
+    const prop: any = await strapi
+      .documents("api::property.property")
+      .findFirst({
+        filters: { slug, publishStatus: { $ne: "draft" } },
+        populate: {
+          seo: { populate: { ogImage: true } },
+          primaryImage: true,
+          overlayImage: true,
+          bookingFields: true,
+          sectionTabs: true,
+          introDesktopImage: true,
+          introMobileImage: true,
+          rooms: {
+            populate: {
+              image: true,
+              galleryImages: true,
+              amenities: true,
+            },
           },
+          offersCards: { populate: { image: true } },
+          experiencesCards: { populate: { image: true } },
+          moreExperiences: true,
+          galleryMainImage: true,
+          galleryTopLeftImage: true,
+          galleryTopRightImage: true,
+          galleryBottomWideImage: true,
+          locationMapImage: true,
+          locationRows: true,
+          destinationImage: true,
+          faqItems: true,
+          ctaBanner: { populate: { backgroundImage: true } },
         },
-        offersCards: { populate: { image: true } },
-        experiencesCards: { populate: { image: true } },
-        moreExperiences: true,
-        galleryMainImage: true,
-        galleryTopLeftImage: true,
-        galleryTopRightImage: true,
-        galleryBottomWideImage: true,
-        locationMapImage: true,
-        locationRows: true,
-        destinationImage: true,
-        faqItems: true,
-        ctaBanner: { populate: { backgroundImage: true } },
-      },
-    });
+      });
     if (!prop) return null;
     return formatProperty(prop, baseUrl);
   },
@@ -1069,7 +1226,9 @@ export default () => ({
     if (!page) return null;
 
     const formattedOffers = offers.map((o) => formatOfferDetailed(o, baseUrl));
-    const featuredItems = formattedOffers.filter((_, idx) => offers[idx].isFeatured);
+    const featuredItems = formattedOffers.filter(
+      (_, idx) => offers[idx].isFeatured
+    );
 
     return {
       seo: formatSeo(page.seo, baseUrl),
@@ -1084,7 +1243,10 @@ export default () => ({
           width: 1584,
           height: 672,
         }),
-        overlayImage: formatMedia(page.hero?.overlayImage, baseUrl, { width: 736, height: 412 }),
+        overlayImage: formatMedia(page.hero?.overlayImage, baseUrl, {
+          width: 736,
+          height: 412,
+        }),
       },
       featured: {
         eyebrow: page.featuredEyebrow || "Featured",
@@ -1115,43 +1277,54 @@ export default () => ({
   },
 
   async getMirosCircleContent(baseUrl: string) {
-    const doc: any = await strapi.documents("api::miros-circle-page.miros-circle-page").findFirst({
-      populate: {
-        seo: { populate: { ogImage: true } },
-        heroDesktopImage: true,
-        heroMobileImage: true,
-        heroCards: true,
-        stickyTabs: true,
-        introHighlights: true,
-        introCoBrandLogo: true,
-        introFounderImage: true,
-        benefitsTiers: {
-          populate: {
-            cardVisual: true,
-            rows: true,
+    const doc: any = await strapi
+      .documents("api::miros-circle-page.miros-circle-page")
+      .findFirst({
+        populate: {
+          seo: { populate: { ogImage: true } },
+          heroDesktopImage: true,
+          heroMobileImage: true,
+          heroCards: true,
+          stickyTabs: true,
+          introHighlights: true,
+          introCoBrandLogo: true,
+          introFounderImage: true,
+          benefitsTiers: {
+            populate: {
+              cardVisual: true,
+              rows: true,
+            },
           },
+          joinWays: true,
+          howToBookSteps: true,
+          destinationsItems: { populate: { image: true } },
+          faqItems: true,
+          finalBackgroundImage: true,
         },
-        joinWays: true,
-        howToBookSteps: true,
-        destinationsItems: { populate: { image: true } },
-        faqItems: true,
-        finalBackgroundImage: true,
-      },
-    });
+      });
     if (!doc) return null;
 
     return {
       seo: formatSeo(doc.seo, baseUrl),
       breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: doc.breadcrumbLabel?.trim() || "Miros Circle", href: "/miros-circle" },
+        {
+          label: doc.breadcrumbLabel?.trim() || "Miros Circle",
+          href: "/miros-circle",
+        },
       ],
       hero: {
         headingTag: doc.heroHeadingTag || "h1",
         title: doc.heroTitle || "MIROS Circle",
         subtitle: doc.heroSubtitle || "",
-        desktopImage: formatMedia(doc.heroDesktopImage, baseUrl, { width: 1536, height: 864 }),
-        mobileImage: formatMedia(doc.heroMobileImage, baseUrl, { width: 864, height: 1536 }),
+        desktopImage: formatMedia(doc.heroDesktopImage, baseUrl, {
+          width: 1536,
+          height: 864,
+        }),
+        mobileImage: formatMedia(doc.heroMobileImage, baseUrl, {
+          width: 864,
+          height: 1536,
+        }),
         cards: (doc.heroCards || []).map((c: any) => ({
           id: c.tierId,
           tierLabel: c.tierLabel,
@@ -1177,11 +1350,17 @@ export default () => ({
           description: h.description,
         })),
         coBrandLabel: doc.introCoBrandLabel || "",
-        coBrandLogo: formatMedia(doc.introCoBrandLogo, baseUrl, { width: 584, height: 292 }),
+        coBrandLogo: formatMedia(doc.introCoBrandLogo, baseUrl, {
+          width: 584,
+          height: 292,
+        }),
         founderQuote: doc.introFounderQuote || "",
         founderName: doc.introFounderName || "",
         founderRole: doc.introFounderRole || "",
-        founderImage: formatMedia(doc.introFounderImage, baseUrl, { width: 400, height: 400 }),
+        founderImage: formatMedia(doc.introFounderImage, baseUrl, {
+          width: 400,
+          height: 400,
+        }),
       },
       benefits: {
         eyebrow: doc.benefitsEyebrow || "",
@@ -1222,14 +1401,16 @@ export default () => ({
               fullNamePlaceholder: doc.joinFullNamePlaceholder || "Full Name *",
               mobilePlaceholder: doc.joinMobilePlaceholder || "Mobile Number *",
               emailPlaceholder: doc.joinEmailPlaceholder || "Email Address *",
-              tierPlaceholder: doc.joinTierPlaceholder || "Membership of Interest",
+              tierPlaceholder:
+                doc.joinTierPlaceholder || "Membership of Interest",
               tierOptions: splitCommaList(doc.joinTierOptions),
               consentLabel:
                 doc.joinConsentLabel ||
                 "I agree to be contacted by Miros Hotels & Resorts about Miros Circle.",
               submitLabel: doc.joinSubmitLabel || "Request a Callback",
               successMessage:
-                doc.joinSuccessMessage || "Thank you! Our Miros Circle team will be in touch shortly.",
+                doc.joinSuccessMessage ||
+                "Thank you! Our Miros Circle team will be in touch shortly.",
               callPrompt: doc.joinCallPrompt || "",
               callHref: doc.joinCallHref || "",
             },
@@ -1269,7 +1450,9 @@ export default () => ({
         headingTag: doc.destinationsHeadingTag || "h2",
         heading: doc.destinationsHeading || "",
         description: doc.destinationsDescription || "",
-        ...(doc.destinationsOpeningSoon ? { openingSoon: doc.destinationsOpeningSoon } : {}),
+        ...(doc.destinationsOpeningSoon
+          ? { openingSoon: doc.destinationsOpeningSoon }
+          : {}),
         items: (doc.destinationsItems || []).map((item: any) => ({
           id: item.slugId,
           title: item.title,
@@ -1283,6 +1466,10 @@ export default () => ({
         eyebrow: doc.faqEyebrow || "",
         headingTag: doc.faqHeadingTag || "h2",
         heading: doc.faqHeading || "",
+        initialVisibleCount:
+          typeof doc.faqInitialVisibleCount === "number" && doc.faqInitialVisibleCount > 0
+            ? doc.faqInitialVisibleCount
+            : 5,
         items: (doc.faqItems || []).map((f: any) => ({
           id: f.slugId || String(f.id),
           question: f.question,
@@ -1302,4 +1489,3 @@ export default () => ({
     };
   },
 });
-
