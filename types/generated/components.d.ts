@@ -560,6 +560,41 @@ export interface SharedFaqItem extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedLeadModal extends Struct.ComponentSchema {
+  collectionName: 'components_shared_lead_modals';
+  info: {
+    description: 'Popup lead enquiry modal content';
+    displayName: 'Lead Modal';
+  };
+  attributes: {
+    cityLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'City *'>;
+    cityPlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter your city'>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Fill in the details to unlock exclusive offers, a discount of up to 35% and indulgent experiences.'>;
+    disclaimer: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'By submitting, you agree to be contacted by MIROS Hospitality about your enquiry.'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'EXCLUSIVE OFFERS'>;
+    guestOptions: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'1 Guest, 2 Guests, 3 Guests, 4 Guests, 5 Guests, 6+ Guests'>;
+    guestsLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'No. of Guests *'>;
+    guestsPlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Select number of guests'>;
+    heading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Elevate your Goa getaway with exclusive offers at Miros Goa.'>;
+    image: Schema.Attribute.Media<'images'>;
+    nameLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Name *'>;
+    namePlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter your full name'>;
+    phoneLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Phone *'>;
+    phonePlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter phone number'>;
+    submitLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Submit'>;
+  };
+}
+
 export interface SharedPageHero extends Struct.ComponentSchema {
   collectionName: 'components_shared_page_heroes';
   info: {
@@ -652,6 +687,7 @@ declare module '@strapi/strapi' {
       'shared.cta-banner': SharedCtaBanner;
       'shared.cta-link': SharedCtaLink;
       'shared.faq-item': SharedFaqItem;
+      'shared.lead-modal': SharedLeadModal;
       'shared.page-hero': SharedPageHero;
       'shared.property-card': SharedPropertyCard;
       'shared.seo': SharedSeo;

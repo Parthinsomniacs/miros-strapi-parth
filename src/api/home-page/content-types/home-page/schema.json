@@ -145,6 +145,11 @@
                                          "repeatable":  false,
                                          "component":  "shared.cta-banner"
                                      },
+                       "leadModal":  {
+                                         "type":  "component",
+                                         "repeatable":  false,
+                                         "component":  "shared.lead-modal"
+                                     },
                        "heroHeadingTag":  {
                                               "type":  "enumeration",
                                               "enum":  [

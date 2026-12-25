@@ -162,6 +162,57 @@ function enhanceDynamicBookingOptions() {
   });
 }
 
+function hideFieldGridCell(el: HTMLElement) {
+  let gridItem: HTMLElement | null = el;
+  while (gridItem && gridItem.parentElement) {
+    if (window.getComputedStyle(gridItem.parentElement).display === "grid") {
+      break;
+    }
+    gridItem = gridItem.parentElement;
+  }
+  if (gridItem && gridItem.parentElement) {
+    gridItem.style.display = "none";
+  }
+}
+
+function autoFillHiddenSlugIds() {
+  // Hide all .fieldId grid cells across every page (Home, Contact Us, Property, etc.)
+  document
+    .querySelectorAll<HTMLElement>('[name$=".fieldId"]')
+    .forEach((el) => hideFieldGridCell(el));
+
+  const slugInputs = document.querySelectorAll<HTMLInputElement>(
+    'input[name$=".slugId"]'
+  );
+  slugInputs.forEach((slugInput) => {
+    hideFieldGridCell(slugInput);
+    if (slugInput.value.trim()) return;
+    const prefix = slugInput.name.replace(/\.slugId$/, "");
+    const sourceEl =
+      document.querySelector<HTMLInputElement>(`input[name="${prefix}.title"]`) ||
+      document.querySelector<HTMLInputElement>(`input[name="${prefix}.label"]`) ||
+      document.querySelector<HTMLInputElement>(`input[name="${prefix}.author"]`) ||
+      document.querySelector<HTMLInputElement>(`input[name="${prefix}.publication"]`) ||
+      document.querySelector<HTMLInputElement>(`input[name="${prefix}.question"]`);
+
+    const sourceVal = sourceEl?.value?.trim() || "";
+    const slug = sourceVal
+      ? sourceVal
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+      : `item-${Date.now().toString(36)}`;
+
+    const setter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value"
+    )?.set;
+    setter?.call(slugInput, slug);
+    slugInput.dispatchEvent(new Event("input", { bubbles: true }));
+    slugInput.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 export default {
   config: {
     locales: [],
@@ -212,6 +263,14 @@ export default {
           line-height: 1.4;
           border-radius: 4px;
         }
+
+        aside[aria-labelledby="additional-information"],
+        main aside {
+          position: sticky !important;
+          top: 24px !important;
+          align-self: start !important;
+          height: fit-content !important;
+        }
       `;
       document.head.appendChild(style);
     }
@@ -224,6 +283,7 @@ export default {
         scheduled = false;
         injectSectionHeaders();
         enhanceDynamicBookingOptions();
+        autoFillHiddenSlugIds();
       });
     };
 

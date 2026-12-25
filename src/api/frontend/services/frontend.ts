@@ -566,6 +566,7 @@ export default () => ({
           testimonials: true,
           pressTickerItems: { populate: { image: true } },
           ctaBanner: { populate: { backgroundImage: true } },
+          leadModal: { populate: { image: true } },
         },
       });
     if (!doc) return null;
@@ -788,6 +789,29 @@ export default () => ({
         })),
       },
       ctaBanner: formatCtaBanner(doc.ctaBanner, baseUrl),
+      leadModal: doc.leadModal
+        ? {
+            eyebrow: doc.leadModal.eyebrow || undefined,
+            heading: doc.leadModal.heading || undefined,
+            description: doc.leadModal.description || undefined,
+            image: doc.leadModal.image
+              ? formatMedia(doc.leadModal.image, baseUrl, { width: 760, height: 1040 })
+              : undefined,
+            nameLabel: doc.leadModal.nameLabel || undefined,
+            namePlaceholder: doc.leadModal.namePlaceholder || undefined,
+            phoneLabel: doc.leadModal.phoneLabel || undefined,
+            phonePlaceholder: doc.leadModal.phonePlaceholder || undefined,
+            cityLabel: doc.leadModal.cityLabel || undefined,
+            cityPlaceholder: doc.leadModal.cityPlaceholder || undefined,
+            guestsLabel: doc.leadModal.guestsLabel || undefined,
+            guestsPlaceholder: doc.leadModal.guestsPlaceholder || undefined,
+            submitLabel: doc.leadModal.submitLabel || undefined,
+            disclaimer: doc.leadModal.disclaimer || undefined,
+            guestOptions: doc.leadModal.guestOptions
+              ? splitCommaList(doc.leadModal.guestOptions)
+              : undefined,
+          }
+        : undefined,
     };
   },
 

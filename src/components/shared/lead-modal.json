@@ -1,0 +1,72 @@
+{
+  "collectionName": "components_shared_lead_modals",
+  "info": {
+    "displayName": "Lead Modal",
+    "description": "Popup lead enquiry modal content"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "EXCLUSIVE OFFERS"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Elevate your Goa getaway with exclusive offers at Miros Goa."
+    },
+    "description": {
+      "type": "text",
+      "default": "Fill in the details to unlock exclusive offers, a discount of up to 35% and indulgent experiences."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "nameLabel": {
+      "type": "string",
+      "default": "Name *"
+    },
+    "namePlaceholder": {
+      "type": "string",
+      "default": "Enter your full name"
+    },
+    "phoneLabel": {
+      "type": "string",
+      "default": "Phone *"
+    },
+    "phonePlaceholder": {
+      "type": "string",
+      "default": "Enter phone number"
+    },
+    "cityLabel": {
+      "type": "string",
+      "default": "City *"
+    },
+    "cityPlaceholder": {
+      "type": "string",
+      "default": "Enter your city"
+    },
+    "guestsLabel": {
+      "type": "string",
+      "default": "No. of Guests *"
+    },
+    "guestsPlaceholder": {
+      "type": "string",
+      "default": "Select number of guests"
+    },
+    "guestOptions": {
+      "type": "text",
+      "default": "1 Guest, 2 Guests, 3 Guests, 4 Guests, 5 Guests, 6+ Guests"
+    },
+    "submitLabel": {
+      "type": "string",
+      "default": "Submit"
+    },
+    "disclaimer": {
+      "type": "text",
+      "default": "By submitting, you agree to be contacted by MIROS Hospitality about your enquiry."
+    }
+  }
+}
